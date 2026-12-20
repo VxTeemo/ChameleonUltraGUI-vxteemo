@@ -38,6 +38,7 @@ class SlotManagerPageState extends State<SlotManagerPage> {
   int progress = -1;
   int gridPosition = 0;
   bool onlyOneSlot = false;
+  Future<void>? _loadFuture;
 
   Future<void> loadSlotData() async {
     if (progress != -1) {
@@ -55,12 +56,17 @@ class SlotManagerPageState extends State<SlotManagerPage> {
     } catch (_) {}
     // Pad to 16 so the fixed 16-cell grid never indexes out of range on
     // devices running official 8-slot firmware.
-    usedSlots.addAll(
-        List.generate(16 - usedSlots.length, (_) => SlotTypes()));
-    enabledSlots.addAll(
-        List.generate(16 - enabledSlots.length, (_) => EnabledSlotInfo()));
-    slotData.addAll(
-        List.generate(16 - slotData.length, (_) => SlotNames()));
+    if (usedSlots.length < 16) {
+      usedSlots
+          .addAll(List.generate(16 - usedSlots.length, (_) => SlotTypes()));
+    }
+    if (enabledSlots.length < 16) {
+      enabledSlots.addAll(
+          List.generate(16 - enabledSlots.length, (_) => EnabledSlotInfo()));
+    }
+    if (slotData.length < 16) {
+      slotData.addAll(List.generate(16 - slotData.length, (_) => SlotNames()));
+    }
 
     for (SlotNames slot in slotData) {
       slot.hf = slot.hf.isEmpty ? localizations.no_name : slot.hf;
@@ -69,10 +75,12 @@ class SlotManagerPageState extends State<SlotManagerPage> {
   }
 
   void refreshSlot() {
-    setUploadState(-1);
-
-    var appState = context.read<ChameleonGUIState>();
-    appState.changesMade();
+    progress = -1;
+    context.read<ChameleonGUIState>().changesMade();
+    final future = loadSlotData();
+    setState(() {
+      _loadFuture = future;
+    });
   }
 
   void setUploadState(int progressBar) {
@@ -400,12 +408,11 @@ class SlotManagerPageState extends State<SlotManagerPage> {
 
     return Scaffold(
       appBar: AppBar(title: Text(localizations.slot_manager)),
-      body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: <Widget>[
-            FutureBuilder(
-              future: loadSlotData(),
+      body: Column(
+        children: <Widget>[
+          Expanded(
+            child: FutureBuilder(
+              future: _loadFuture ??= loadSlotData(),
               builder: (BuildContext context, AsyncSnapshot<void> snapshot) {
                 if (snapshot.connectionState == ConnectionState.waiting ||
                     progress != -1) {
@@ -415,7 +422,6 @@ class SlotManagerPageState extends State<SlotManagerPage> {
                   return ErrorPage(errorMessage: snapshot.error.toString());
                 } else {
                   return Column(
-                    mainAxisSize: MainAxisSize.min,
                     children: [
                       Padding(
                         padding: const EdgeInsets.symmetric(vertical: 4),
@@ -448,159 +454,164 @@ class SlotManagerPageState extends State<SlotManagerPage> {
                       const Divider(height: 8),
                       Expanded(
                         child: AlignedGridView.count(
-                      padding: const EdgeInsets.all(20),
-                      crossAxisCount:
-                          MediaQuery.of(context).size.width >= 700 ? 2 : 1,
-                      crossAxisSpacing: 10,
-                      mainAxisSpacing: 10,
-                      itemCount: 16,
-                      itemBuilder: (BuildContext context, int index) {
-                        return Container(
-                          constraints: const BoxConstraints(
-                            maxHeight: 160,
-                            minHeight: 100,
-                          ),
-                          child: ElevatedButton(
-                            onPressed: () {
-                              setState(() {
-                                gridPosition = index;
-                              });
-                              cardSelectDialog(context);
-                            },
-                            style: ButtonStyle(
-                              shape: WidgetStateProperty.all<
-                                  RoundedRectangleBorder>(
-                                RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(18.0),
+                          padding: const EdgeInsets.all(20),
+                          crossAxisCount:
+                              MediaQuery.of(context).size.width >= 700 ? 2 : 1,
+                          crossAxisSpacing: 10,
+                          mainAxisSpacing: 10,
+                          itemCount: 16,
+                          itemBuilder: (BuildContext context, int index) {
+                            return Container(
+                              constraints: const BoxConstraints(
+                                maxHeight: 160,
+                                minHeight: 100,
+                              ),
+                              child: ElevatedButton(
+                                onPressed: () {
+                                  setState(() {
+                                    gridPosition = index;
+                                  });
+                                  cardSelectDialog(context);
+                                },
+                                style: ButtonStyle(
+                                  shape: WidgetStateProperty.all<
+                                      RoundedRectangleBorder>(
+                                    RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.circular(18.0),
+                                    ),
+                                  ),
                                 ),
-                              ),
-                            ),
-                            child: Padding(
-                              padding: const EdgeInsets.only(
-                                top: 8.0,
-                                left: 8.0,
-                                bottom: 6.0,
-                              ),
-                              child: Column(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  Row(
+                                child: Padding(
+                                  padding: const EdgeInsets.only(
+                                    top: 8.0,
+                                    left: 8.0,
+                                    bottom: 6.0,
+                                  ),
+                                  child: Column(
+                                    mainAxisAlignment: MainAxisAlignment.center,
                                     children: [
-                                      Icon(
-                                        Icons.nfc,
-                                        color: enabledSlots[index].any()
-                                            ? Colors.green
-                                            : Colors.deepOrange,
-                                      ),
-                                      const SizedBox(width: 5),
-                                      Expanded(
-                                        child: Text(
-                                          "${localizations.slot} ${index + 1}",
-                                          maxLines: 2,
-                                          overflow: TextOverflow.ellipsis,
-                                        ),
-                                      ),
-                                      if (index >= 8) ...[
-                                        const SizedBox(width: 4),
-                                        Container(
-                                          padding: const EdgeInsets.symmetric(
-                                            horizontal: 5,
-                                            vertical: 1,
+                                      Row(
+                                        children: [
+                                          Icon(
+                                            Icons.nfc,
+                                            color: enabledSlots[index].any()
+                                                ? Colors.green
+                                                : Colors.deepOrange,
                                           ),
-                                          decoration: BoxDecoration(
-                                            color: Colors.purple,
-                                            borderRadius: BorderRadius.circular(
-                                              4,
+                                          const SizedBox(width: 5),
+                                          Expanded(
+                                            child: Text(
+                                              "${localizations.slot} ${index + 1}",
+                                              maxLines: 2,
+                                              overflow: TextOverflow.ellipsis,
                                             ),
                                           ),
-                                          child: Text(
-                                            "9-16",
-                                            style: const TextStyle(
-                                              color: Colors.white,
-                                              fontSize: 10,
-                                            ),
-                                          ),
-                                        ),
-                                      ],
-                                    ],
-                                  ),
-                                  const SizedBox(height: 20),
-                                  Row(
-                                    mainAxisAlignment: MainAxisAlignment.start,
-                                    children: [
-                                      const Icon(Icons.credit_card),
-                                      const SizedBox(width: 5),
-                                      Expanded(
-                                        child: Text(
-                                          "${slotData[index].hf} (${chameleonTagToString(usedSlots[index].hf, localizations)})",
-                                          maxLines: 2,
-                                          overflow: TextOverflow.ellipsis,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                  Row(
-                                    children: [
-                                      Expanded(
-                                        child: Row(
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.start,
-                                          children: [
-                                            const Icon(Icons.wifi),
-                                            const SizedBox(width: 5),
-                                            Expanded(
+                                          if (index >= 8) ...[
+                                            const SizedBox(width: 4),
+                                            Container(
+                                              padding:
+                                                  const EdgeInsets.symmetric(
+                                                horizontal: 5,
+                                                vertical: 1,
+                                              ),
+                                              decoration: BoxDecoration(
+                                                color: Colors.purple,
+                                                borderRadius:
+                                                    BorderRadius.circular(
+                                                  4,
+                                                ),
+                                              ),
                                               child: Text(
-                                                "${slotData[index].lf} (${chameleonTagToString(usedSlots[index].lf, localizations)})",
-                                                maxLines: 2,
-                                                overflow: TextOverflow.ellipsis,
-                                                softWrap: true,
+                                                "9-16",
+                                                style: const TextStyle(
+                                                  color: Colors.white,
+                                                  fontSize: 10,
+                                                ),
                                               ),
                                             ),
                                           ],
-                                        ),
+                                        ],
                                       ),
-                                      IconButton(
-                                        onPressed: () {
-                                          showDialog(
-                                            context: context,
-                                            builder: (BuildContext context) {
-                                              return SlotSettings(
-                                                slot: index,
-                                                refresh: refreshSlot,
+                                      const SizedBox(height: 20),
+                                      Row(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.start,
+                                        children: [
+                                          const Icon(Icons.credit_card),
+                                          const SizedBox(width: 5),
+                                          Expanded(
+                                            child: Text(
+                                              "${slotData[index].hf} (${chameleonTagToString(usedSlots[index].hf, localizations)})",
+                                              maxLines: 2,
+                                              overflow: TextOverflow.ellipsis,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                      Row(
+                                        children: [
+                                          Expanded(
+                                            child: Row(
+                                              mainAxisAlignment:
+                                                  MainAxisAlignment.start,
+                                              children: [
+                                                const Icon(Icons.wifi),
+                                                const SizedBox(width: 5),
+                                                Expanded(
+                                                  child: Text(
+                                                    "${slotData[index].lf} (${chameleonTagToString(usedSlots[index].lf, localizations)})",
+                                                    maxLines: 2,
+                                                    overflow:
+                                                        TextOverflow.ellipsis,
+                                                    softWrap: true,
+                                                  ),
+                                                ),
+                                              ],
+                                            ),
+                                          ),
+                                          IconButton(
+                                            onPressed: () {
+                                              showDialog(
+                                                context: context,
+                                                builder:
+                                                    (BuildContext context) {
+                                                  return SlotSettings(
+                                                    slot: index,
+                                                    refresh: refreshSlot,
+                                                  );
+                                                },
                                               );
                                             },
-                                          );
-                                        },
-                                        icon: const Icon(Icons.settings),
+                                            icon: const Icon(Icons.settings),
+                                          ),
+                                        ],
                                       ),
                                     ],
                                   ),
-                                ],
+                                ),
                               ),
-                            ),
-                          ),
-                        );
-                      },
-                    ),
-                  ),
-                ],
-              );
+                            );
+                          },
+                        ),
+                      ),
+                    ],
+                  );
                 }
               },
             ),
-            if (progress != -1) ...[
-              const SizedBox(height: 32),
-              Text(localizations.uploading_dump),
-              const SizedBox(height: 16),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                child: LinearProgressIndicator(
-                  value: (progress / 100).toDouble(),
-                ),
+          ),
+          if (progress != -1) ...[
+            const SizedBox(height: 32),
+            Text(localizations.uploading_dump),
+            const SizedBox(height: 16),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: LinearProgressIndicator(
+                value: (progress / 100).toDouble(),
               ),
-            ],
+            ),
           ],
-        ),
+        ],
       ),
     );
   }
