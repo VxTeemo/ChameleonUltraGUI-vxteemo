@@ -45,14 +45,15 @@ enum ChameleonCommand {
   getDeviceCapabilities(1035),
   getSleepTimeout(1039),
   setSleepTimeout(1040),
-  getPollingEnable(1041),
-  setPollingEnable(1042),
-  getPollingInterval(1043),
-  setPollingInterval(1044),
-  getAbRebootEnable(1045),
-  setAbRebootEnable(1046),
-  getSlotPollingSkip(1047),
-  setSlotPollingSkip(1048),
+  // Upstream v2.3.0 uses 1041-1043 (long press threshold, battery info ex).
+  getPollingEnable(1044),
+  setPollingEnable(1045),
+  getPollingInterval(1046),
+  setPollingInterval(1047),
+  getAbRebootEnable(1048),
+  setAbRebootEnable(1049),
+  getSlotPollingSkip(1050),
+  setSlotPollingSkip(1051),
 
   // button config
   getButtonPressConfig(1026),
