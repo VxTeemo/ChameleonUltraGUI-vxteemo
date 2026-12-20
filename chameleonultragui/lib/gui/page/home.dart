@@ -15,6 +15,8 @@ import 'dart:math';
 // Localizations
 import 'package:chameleonultragui/generated/i18n/app_localizations.dart';
 
+typedef _HomeData = ((Icon, BatteryCharge), String, List<String>, bool, bool);
+
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
 
@@ -26,16 +28,17 @@ class HomePageState extends State<HomePage> {
   int selectedSlot = 1;
   bool isLegacyFirmware = false;
   Timer? _refreshTimer;
+  _HomeData? _homeData;
+  Object? _loadError;
+  bool _refreshInFlight = false;
 
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) => _refreshData());
     // Keep the slot display in sync while the device auto-polls.
-    _refreshTimer = Timer.periodic(const Duration(seconds: 2), (_) {
-      if (mounted) {
-        setState(() {});
-      }
-    });
+    _refreshTimer =
+        Timer.periodic(const Duration(seconds: 2), (_) => _refreshData());
   }
 
   @override
@@ -44,8 +47,35 @@ class HomePageState extends State<HomePage> {
     super.dispose();
   }
 
-  Future<((Icon, BatteryCharge), String, List<String>, bool, bool)>
-      getFutureData() async {
+  Future<void> _refreshData() async {
+    if (!mounted || _refreshInFlight) {
+      return;
+    }
+    _refreshInFlight = true;
+    try {
+      final data = await getFutureData();
+      if (!mounted) {
+        return;
+      }
+      setState(() {
+        _homeData = data;
+        _loadError = null;
+      });
+    } catch (error) {
+      if (!mounted) {
+        return;
+      }
+      if (_homeData == null) {
+        setState(() {
+          _loadError = error;
+        });
+      }
+    } finally {
+      _refreshInFlight = false;
+    }
+  }
+
+  Future<_HomeData> getFutureData() async {
     var appState = context.read<ChameleonGUIState>();
     List<SlotTypes> slotTypes = [];
     try {
@@ -223,35 +253,33 @@ class HomePageState extends State<HomePage> {
     var appState = context.read<ChameleonGUIState>();
     var localizations = AppLocalizations.of(context)!;
     var scaffoldMessenger = ScaffoldMessenger.of(context);
-    return FutureBuilder(
-        future: getFutureData(),
-        builder: (BuildContext context, AsyncSnapshot snapshot) {
-          if (snapshot.connectionState == ConnectionState.waiting) {
-            return Scaffold(
-              appBar: AppBar(
-                title: Text(localizations.home),
-              ),
-              body: const Center(child: CircularProgressIndicator()),
-            );
-          } else if (snapshot.hasError) {
-            appState.disconnect();
-            return Scaffold(
-              appBar: AppBar(
-                title: Text(localizations.home),
-              ),
-              body: Center(
-                  child: ErrorPage(errorMessage: snapshot.error.toString())),
-            );
-          } else {
-            final (
-              batteryInfo,
-              usedSlots,
-              fwVersion,
-              isReaderDeviceMode,
-              areCapabilitiesSupported,
-            ) = snapshot.data;
+    if (_homeData == null && _loadError == null) {
+      return Scaffold(
+        appBar: AppBar(
+          title: Text(localizations.home),
+        ),
+        body: const Center(child: CircularProgressIndicator()),
+      );
+    }
+    if (_homeData == null) {
+      appState.disconnect();
+      return Scaffold(
+        appBar: AppBar(
+          title: Text(localizations.home),
+        ),
+        body: Center(
+            child: ErrorPage(errorMessage: _loadError.toString())),
+      );
+    }
+    final (
+      batteryInfo,
+      usedSlots,
+      fwVersion,
+      isReaderDeviceMode,
+      areCapabilitiesSupported,
+    ) = _homeData!;
 
-            return Scaffold(
+    return Scaffold(
               appBar: AppBar(
                 title: Text(localizations.home),
               ),
@@ -592,7 +620,5 @@ class HomePageState extends State<HomePage> {
                 ),
               ),
             );
-          }
-        });
   }
 }
