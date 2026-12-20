@@ -1,8 +1,7 @@
 name: Update translations
 
 on:
-  schedule:
-    - cron: "0 */12 * * *"
+  # Kept manual only: upstream Crowdin/BOT_HELPER_TOKEN secrets are not configured in this fork.
   workflow_dispatch:
 
 jobs:
