@@ -1,6 +1,6 @@
 # 免责声明与使用须知
 
-感谢使用 Mazha0309 修改版 ChameleonUltraGUI。
+感谢使用 VxTeemo 修改版 ChameleonUltraGUI（基于 Mazha0309 修改版）。
 
 ## 使用须知
 
@@ -11,7 +11,7 @@
 
 ### 配套固件
 
-本版本建议配合对应修改版固件使用：https://github.com/Mazha0309/ChameleonUltra-mazha0309
+本版本建议配合对应修改版固件使用：https://github.com/VxTeemo/ChameleonUltra-vxteemo
 
 该固件提供本版本所需的额外功能支持，包括：
 

@@ -84,9 +84,9 @@ Future<List<Map<String, String>>> fetchGitHubContributors() async {
 }
 
 const String _fwGithubUrl =
-    "https://github.com/Mazha0309/ChameleonUltra-mazha0309/releases/latest/download/ultra-dfu-app.zip";
+    "https://github.com/VxTeemo/ChameleonUltra-vxteemo/releases/latest/download/ultra-dfu-app.zip";
 const String _fwJsDelivrUrl =
-    "https://cdn.jsdelivr.net/gh/Mazha0309/ChameleonUltra-mazha0309@main/releases/ultra-dfu-app.zip";
+    "https://cdn.jsdelivr.net/gh/VxTeemo/ChameleonUltra-vxteemo@main/releases/ultra-dfu-app.zip";
 
 Future<String> _firmwareDownloadSource() async {
   final prefs = await SharedPreferences.getInstance();
@@ -143,7 +143,7 @@ Future<String> latestAvailableCommit(ChameleonDevice device) async {
     try {
       final resp = await client.get(
           Uri.parse(
-              "https://github.com/Mazha0309/ChameleonUltra-mazha0309/releases/latest"),
+              "https://github.com/VxTeemo/ChameleonUltra-vxteemo/releases/latest"),
           headers: {"User-Agent": "chameleonultragui"});
       final location = resp.headers["location"];
       if (location != null) {
@@ -163,7 +163,7 @@ Future<String> latestAvailableCommit(ChameleonDevice device) async {
 
   try {
     final resp = await http.get(Uri.parse(
-        "https://cdn.jsdelivr.net/gh/Mazha0309/ChameleonUltra-mazha0309@main/releases/version.txt"));
+        "https://cdn.jsdelivr.net/gh/VxTeemo/ChameleonUltra-vxteemo@main/releases/version.txt"));
     final tag = resp.body.trim();
     if (tag.isNotEmpty) {
       return tag;
@@ -174,7 +174,7 @@ Future<String> latestAvailableCommit(ChameleonDevice device) async {
 }
 
 Future<String> resolveCommit(String commitHash) async {
-  // Tag names are compared as-is (v2.2.0-mazha0309-XXX); no GitHub API call,
+  // Tag names are compared as-is (v2.3.0-vxteemo-XXX); no GitHub API call,
   // so the update check never hits the anonymous rate limit.
   return commitHash;
 }
@@ -247,7 +247,7 @@ class ChangelogEntry {
 Future<List<dynamic>?> _fetchReleases() async {
   try {
     final response = json.decode((await http.get(Uri.parse(
-            "https://api.github.com/repos/Mazha0309/ChameleonUltraGUI-mazha0309/releases")))
+            "https://api.github.com/repos/VxTeemo/ChameleonUltraGUI-vxteemo/releases")))
         .body
         .toString());
 

@@ -108,7 +108,7 @@ Crypto Currencies if your into that jam (Although open collective is preferred):
 
 基于官方 ChameleonUltraGUI（Flutter）的修改版，**GPL-3.0 许可证，与官方保持一致**。
 Android 包名改为 `io.chameleon.ultra.mazha0309`（可与官方版共存安装）。
-配套固件：`RfidResearchGroup/ChameleonUltra` 的 mazha0309 分支（16 卡槽 + 轮询，见固件仓库 README）。
+配套固件：https://github.com/VxTeemo/ChameleonUltra-vxteemo（基于官方 v2.3.0 移植 16 卡槽 + 轮询，tag 规则 `v2.3.0-vxteemo-XXX`）。
 
 ### 功能列表
 

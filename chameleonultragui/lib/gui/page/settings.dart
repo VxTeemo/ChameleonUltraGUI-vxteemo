@@ -506,12 +506,12 @@ class SettingsMainPageState extends State<SettingsMainPage> {
                                     onTap: () async {
                                       await launchUrl(
                                         Uri.parse(
-                                          'https://github.com/Mazha0309/ChameleonUltraGUI-mazha0309',
+                                          'https://github.com/VxTeemo/ChameleonUltraGUI-vxteemo',
                                         ),
                                       );
                                     },
                                     child: const Text(
-                                      'https://github.com/Mazha0309/ChameleonUltraGUI-mazha0309',
+                                      'https://github.com/VxTeemo/ChameleonUltraGUI-vxteemo',
                                     ),
                                   ),
                                   const SizedBox(height: 30),

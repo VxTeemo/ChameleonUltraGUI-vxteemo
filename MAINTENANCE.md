@@ -51,9 +51,10 @@ flutter build ios --release --no-codesign  # iOS（无签名 IPA）
 
 ## 固件配套
 
-本 GUI 配套固件仓库：https://github.com/Mazha0309/ChameleonUltra-mazha0309
+本 GUI 配套固件仓库：https://github.com/VxTeemo/ChameleonUltra-vxteemo
 
 - 固件基线：官方 `v2.3.0` 移植 fork 功能（16 槽、轮询、按键功能）
+- 固件 tag 规则：`v2.3.0-vxteemo-XXX`（XXX 为构建序号）
 - 新增协议命令：1044~1051（轮询、A+B 软重启、每槽轮询开关）；上游 2.3.0 命令 1041~1043 保持不变
 - GUI 与固件需版本匹配（本 GUI 适配 1044~1051 命令号）
 

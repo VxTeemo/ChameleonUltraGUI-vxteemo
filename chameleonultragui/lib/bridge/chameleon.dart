@@ -1026,7 +1026,7 @@ class ChameleonCommunicator {
     var resp = await sendCmd(ChameleonCommand.getSlotInfo);
     var index = 0;
     // Read as many slots as the device reports (8 for official firmware,
-    // 16 for the mazha0309 fork); never exceed the response length.
+    // 16 for the 16-slot fork firmware); never exceed the response length.
     while (index + 4 <= resp!.data.length) {
       tags.add(
         SlotTypes(
