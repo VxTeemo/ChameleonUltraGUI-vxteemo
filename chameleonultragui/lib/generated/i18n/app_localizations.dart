@@ -15,6 +15,7 @@ import 'app_localizations_en.dart';
 import 'app_localizations_es.dart';
 import 'app_localizations_fr.dart';
 import 'app_localizations_he.dart';
+import 'app_localizations_hu.dart';
 import 'app_localizations_it.dart';
 import 'app_localizations_ko.dart';
 import 'app_localizations_nl.dart';
@@ -83,7 +84,7 @@ import 'app_localizations_zh.dart';
 /// property.
 abstract class AppLocalizations {
   AppLocalizations(String locale)
-      : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
@@ -106,11 +107,11 @@ abstract class AppLocalizations {
   /// of delegates is preferred or required.
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
-    delegate,
-    GlobalMaterialLocalizations.delegate,
-    GlobalCupertinoLocalizations.delegate,
-    GlobalWidgetsLocalizations.delegate,
-  ];
+        delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ];
 
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[
@@ -126,6 +127,7 @@ abstract class AppLocalizations {
     Locale('es'),
     Locale('fr'),
     Locale('he'),
+    Locale('hu'),
     Locale('it'),
     Locale('ko'),
     Locale('nl'),
@@ -139,7 +141,7 @@ abstract class AppLocalizations {
     Locale('tr'),
     Locale('uk'),
     Locale('zh'),
-    Locale('zh', 'TW')
+    Locale('zh', 'TW'),
   ];
 
   /// No description provided for @ok.
@@ -181,7 +183,7 @@ abstract class AppLocalizations {
   /// No description provided for @enabled.
   ///
   /// In en, this message translates to:
-  /// **'Enabled:'**
+  /// **'Enabled'**
   String get enabled;
 
   /// No description provided for @disabled.
@@ -2605,13 +2607,13 @@ abstract class AppLocalizations {
   /// No description provided for @lf_sniffing.
   ///
   /// In en, this message translates to:
-  /// **'LF sniffing'**
+  /// **'LF signal analysis'**
   String get lf_sniffing;
 
   /// No description provided for @lf_sniffing_description.
   ///
   /// In en, this message translates to:
-  /// **'Capture and analyze raw LF field samples'**
+  /// **'Capture LF field or ADC samples and analyze signals'**
   String get lf_sniffing_description;
 
   /// No description provided for @lf_sniff_firmware_unsupported.
@@ -2857,7 +2859,7 @@ abstract class AppLocalizations {
   /// No description provided for @lf_sniff_clock_help.
   ///
   /// In en, this message translates to:
-  /// **'Supported: 8, 16, 32, 40, 50, 64, 100, 128'**
+  /// **'Positive divisor in carrier cycles (for example 32, 50, 64 or 128)'**
   String get lf_sniff_clock_help;
 
   /// No description provided for @lf_sniff_invert.
@@ -2887,7 +2889,7 @@ abstract class AppLocalizations {
   /// No description provided for @lf_sniff_invalid_clock.
   ///
   /// In en, this message translates to:
-  /// **'Use one of the supported clock divisors'**
+  /// **'Enter a positive clock divisor'**
   String get lf_sniff_invalid_clock;
 
   /// No description provided for @lf_sniff_no_decode.
@@ -3219,7 +3221,11 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'[{index}] nt={nt}  nr={nr}  ar={ar}'**
   String hf_sniff_nonce_exchange_value(
-      Object ar, Object index, Object nr, Object nt);
+    Object ar,
+    Object index,
+    Object nr,
+    Object nt,
+  );
 
   /// No description provided for @hf_sniff_mfkey64.
   ///
@@ -3724,6 +3730,1320 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Firmware source:'**
   String get fw_download_source;
+
+  /// No description provided for @enable_vanity_sak.
+  ///
+  /// In en, this message translates to:
+  /// **'Enable Vanity SAK'**
+  String get enable_vanity_sak;
+
+  /// No description provided for @enable_vanity_sak_tooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'When enabled, SAK stored in block 0 is increased by 0x80, mimicking genuine cards, primarily 7-byte UID ones.\nDefault on for 7-byte UID cards, off for 4, since some of them replay this byte as is.'**
+  String get enable_vanity_sak_tooltip;
+
+  /// No description provided for @ulc_write_lock_and_counter.
+  ///
+  /// In en, this message translates to:
+  /// **'Write lock bytes and counter (irreversible)'**
+  String get ulc_write_lock_and_counter;
+
+  /// No description provided for @long_press_threshold.
+  ///
+  /// In en, this message translates to:
+  /// **'Long press threshold (ms):'**
+  String get long_press_threshold;
+
+  /// No description provided for @nfc_field_generator.
+  ///
+  /// In en, this message translates to:
+  /// **'NFC field generator'**
+  String get nfc_field_generator;
+
+  /// No description provided for @battery_condition.
+  ///
+  /// In en, this message translates to:
+  /// **'Condition: {condition}'**
+  String battery_condition(Object condition);
+
+  /// No description provided for @battery_condition_critical.
+  ///
+  /// In en, this message translates to:
+  /// **'Critical'**
+  String get battery_condition_critical;
+
+  /// No description provided for @battery_condition_low.
+  ///
+  /// In en, this message translates to:
+  /// **'Low'**
+  String get battery_condition_low;
+
+  /// No description provided for @battery_condition_fair.
+  ///
+  /// In en, this message translates to:
+  /// **'Fair'**
+  String get battery_condition_fair;
+
+  /// No description provided for @battery_condition_good.
+  ///
+  /// In en, this message translates to:
+  /// **'Good'**
+  String get battery_condition_good;
+
+  /// No description provided for @battery_condition_excellent.
+  ///
+  /// In en, this message translates to:
+  /// **'Excellent'**
+  String get battery_condition_excellent;
+
+  /// No description provided for @battery_condition_unknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown'**
+  String get battery_condition_unknown;
+
+  /// No description provided for @advanced.
+  ///
+  /// In en, this message translates to:
+  /// **'Advanced'**
+  String get advanced;
+
+  /// No description provided for @raw_hf.
+  ///
+  /// In en, this message translates to:
+  /// **'Raw HF commands'**
+  String get raw_hf;
+
+  /// No description provided for @raw_device.
+  ///
+  /// In en, this message translates to:
+  /// **'Device commands'**
+  String get raw_device;
+
+  /// No description provided for @raw_hf_description.
+  ///
+  /// In en, this message translates to:
+  /// **'Exchange raw ISO 14443-A frames with a card.'**
+  String get raw_hf_description;
+
+  /// No description provided for @raw_device_description.
+  ///
+  /// In en, this message translates to:
+  /// **'Send numeric firmware commands and inspect status and data.'**
+  String get raw_device_description;
+
+  /// No description provided for @raw_ultra_required.
+  ///
+  /// In en, this message translates to:
+  /// **'HF reader commands require a Chameleon Ultra.'**
+  String get raw_ultra_required;
+
+  /// No description provided for @raw_command.
+  ///
+  /// In en, this message translates to:
+  /// **'Command ID'**
+  String get raw_command;
+
+  /// No description provided for @raw_payload.
+  ///
+  /// In en, this message translates to:
+  /// **'Payload (hex)'**
+  String get raw_payload;
+
+  /// No description provided for @raw_timeout.
+  ///
+  /// In en, this message translates to:
+  /// **'Timeout (ms)'**
+  String get raw_timeout;
+
+  /// No description provided for @raw_crc_bytes.
+  ///
+  /// In en, this message translates to:
+  /// **'Appending CRC requires non-empty, whole-byte data.'**
+  String get raw_crc_bytes;
+
+  /// No description provided for @raw_bits.
+  ///
+  /// In en, this message translates to:
+  /// **'Bits (optional)'**
+  String get raw_bits;
+
+  /// No description provided for @raw_bits_help.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto'**
+  String get raw_bits_help;
+
+  /// No description provided for @raw_send.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get raw_send;
+
+  /// No description provided for @raw_status.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get raw_status;
+
+  /// No description provided for @raw_activate_rf.
+  ///
+  /// In en, this message translates to:
+  /// **'Activate RF field'**
+  String get raw_activate_rf;
+
+  /// No description provided for @raw_wait_response.
+  ///
+  /// In en, this message translates to:
+  /// **'Wait for card response'**
+  String get raw_wait_response;
+
+  /// No description provided for @raw_append_crc.
+  ///
+  /// In en, this message translates to:
+  /// **'Append CRC'**
+  String get raw_append_crc;
+
+  /// No description provided for @raw_auto_select.
+  ///
+  /// In en, this message translates to:
+  /// **'Select card automatically'**
+  String get raw_auto_select;
+
+  /// No description provided for @raw_keep_rf.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep RF field on'**
+  String get raw_keep_rf;
+
+  /// No description provided for @raw_check_crc.
+  ///
+  /// In en, this message translates to:
+  /// **'Check response CRC'**
+  String get raw_check_crc;
+
+  /// No description provided for @raw_invalid_number.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a number from {lower} to {upper}.'**
+  String raw_invalid_number(Object lower, Object upper);
+
+  /// No description provided for @raw_invalid_hex.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter complete hex bytes, up to {max} bytes.'**
+  String raw_invalid_hex(Object max);
+
+  /// No description provided for @card_number.
+  ///
+  /// In en, this message translates to:
+  /// **'Card number'**
+  String get card_number;
+
+  /// No description provided for @t55xx_block_editor.
+  ///
+  /// In en, this message translates to:
+  /// **'T55xx block editor'**
+  String get t55xx_block_editor;
+
+  /// No description provided for @t55xx_block_editor_description.
+  ///
+  /// In en, this message translates to:
+  /// **'Write raw 32-bit blocks to T55xx tags'**
+  String get t55xx_block_editor_description;
+
+  /// No description provided for @t55xx_block_editor_unsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'This firmware does not support raw T55xx writes. Update your firmware and use a Chameleon Ultra.'**
+  String get t55xx_block_editor_unsupported;
+
+  /// No description provided for @t55xx_block_editor_checking.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking firmware support…'**
+  String get t55xx_block_editor_checking;
+
+  /// No description provided for @t55xx_block_editor_page.
+  ///
+  /// In en, this message translates to:
+  /// **'Page'**
+  String get t55xx_block_editor_page;
+
+  /// No description provided for @t55xx_block_editor_data.
+  ///
+  /// In en, this message translates to:
+  /// **'Block data (8 hex digits)'**
+  String get t55xx_block_editor_data;
+
+  /// No description provided for @t55xx_block_editor_use_password.
+  ///
+  /// In en, this message translates to:
+  /// **'Authenticate with password'**
+  String get t55xx_block_editor_use_password;
+
+  /// No description provided for @t55xx_block_editor_sent.
+  ///
+  /// In en, this message translates to:
+  /// **'Write command completed. Tag contents have not been verified.'**
+  String get t55xx_block_editor_sent;
+
+  /// No description provided for @lf_capture_source.
+  ///
+  /// In en, this message translates to:
+  /// **'Capture source'**
+  String get lf_capture_source;
+
+  /// No description provided for @lf_capture_sniff.
+  ///
+  /// In en, this message translates to:
+  /// **'LF field sniff (timed)'**
+  String get lf_capture_sniff;
+
+  /// No description provided for @lf_capture_adc.
+  ///
+  /// In en, this message translates to:
+  /// **'LF ADC read (reader field on)'**
+  String get lf_capture_adc;
+
+  /// No description provided for @lf_plot_start.
+  ///
+  /// In en, this message translates to:
+  /// **'Plot start sample (zero-based)'**
+  String get lf_plot_start;
+
+  /// No description provided for @lf_plot_length.
+  ///
+  /// In en, this message translates to:
+  /// **'Samples to plot'**
+  String get lf_plot_length;
+
+  /// No description provided for @lf_plot_range.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample range: {start}–{end} (end exclusive, 8 µs/sample)'**
+  String lf_plot_range(Object end, Object start);
+
+  /// No description provided for @lf_hex_length.
+  ///
+  /// In en, this message translates to:
+  /// **'Hex samples to display and copy'**
+  String get lf_hex_length;
+
+  /// No description provided for @lf_sample_range_invalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid sample count'**
+  String get lf_sample_range_invalid;
+
+  /// No description provided for @lf_adc_firmware_unsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'LF ADC read is not supported by this firmware. Update the firmware to use it.'**
+  String get lf_adc_firmware_unsupported;
+
+  /// No description provided for @lf_adc_capture_in_progress.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading LF ADC samples…'**
+  String get lf_adc_capture_in_progress;
+
+  /// No description provided for @lf_adc_binary.
+  ///
+  /// In en, this message translates to:
+  /// **'Binary levels (1 at ADC ≥ 0xBF)'**
+  String get lf_adc_binary;
+
+  /// No description provided for @hf_tool_unsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'This firmware does not support this HF tool. Update the device firmware.'**
+  String get hf_tool_unsupported;
+
+  /// No description provided for @hf_auth_trace.
+  ///
+  /// In en, this message translates to:
+  /// **'Active authentication trace'**
+  String get hf_auth_trace;
+
+  /// No description provided for @hf_auth_description.
+  ///
+  /// In en, this message translates to:
+  /// **'Authenticate with a known MIFARE Classic key and inspect the exchange.'**
+  String get hf_auth_description;
+
+  /// No description provided for @hf_auth_block.
+  ///
+  /// In en, this message translates to:
+  /// **'Block (0–255)'**
+  String get hf_auth_block;
+
+  /// No description provided for @hf_auth_key_type.
+  ///
+  /// In en, this message translates to:
+  /// **'Key type'**
+  String get hf_auth_key_type;
+
+  /// No description provided for @hf_auth_key.
+  ///
+  /// In en, this message translates to:
+  /// **'Key (6 bytes, hex)'**
+  String get hf_auth_key;
+
+  /// No description provided for @hf_auth_status.
+  ///
+  /// In en, this message translates to:
+  /// **'Authentication status: 0x{status} (0 = success).'**
+  String hf_auth_status(Object status);
+
+  /// No description provided for @hf_auth_prompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Capture an authentication exchange with a card using a known key.'**
+  String get hf_auth_prompt;
+
+  /// No description provided for @hf_auth_timeout_help.
+  ///
+  /// In en, this message translates to:
+  /// **'1 to 30000 ms. Poll for a card before authenticating.'**
+  String get hf_auth_timeout_help;
+
+  /// No description provided for @live_value_blocks.
+  ///
+  /// In en, this message translates to:
+  /// **'Live value blocks'**
+  String get live_value_blocks;
+
+  /// No description provided for @value_block_write.
+  ///
+  /// In en, this message translates to:
+  /// **'Write value'**
+  String get value_block_write;
+
+  /// No description provided for @value_block_increment.
+  ///
+  /// In en, this message translates to:
+  /// **'Increment'**
+  String get value_block_increment;
+
+  /// No description provided for @value_block_decrement.
+  ///
+  /// In en, this message translates to:
+  /// **'Decrement'**
+  String get value_block_decrement;
+
+  /// No description provided for @value_block_done.
+  ///
+  /// In en, this message translates to:
+  /// **'Card operation completed.'**
+  String get value_block_done;
+
+  /// No description provided for @value_block_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Card write failed. Check the key and access conditions.'**
+  String get value_block_failed;
+
+  /// No description provided for @value_block_unsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'The connected firmware does not support this operation, or capabilities could not be read.'**
+  String get value_block_unsupported;
+
+  /// No description provided for @value_block_tool_description.
+  ///
+  /// In en, this message translates to:
+  /// **'Recover keys and manage value blocks directly on a MIFARE Classic card.'**
+  String get value_block_tool_description;
+
+  /// No description provided for @value_block_scan.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan card'**
+  String get value_block_scan;
+
+  /// No description provided for @value_block_scan_classic.
+  ///
+  /// In en, this message translates to:
+  /// **'Place a MIFARE Classic card on the reader and scan it.'**
+  String get value_block_scan_classic;
+
+  /// No description provided for @value_block_layout.
+  ///
+  /// In en, this message translates to:
+  /// **'Card layout'**
+  String get value_block_layout;
+
+  /// No description provided for @value_block_refresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Read blocks'**
+  String get value_block_refresh;
+
+  /// No description provided for @value_block_select_source.
+  ///
+  /// In en, this message translates to:
+  /// **'Source'**
+  String get value_block_select_source;
+
+  /// No description provided for @value_block_select_destination.
+  ///
+  /// In en, this message translates to:
+  /// **'Destination'**
+  String get value_block_select_destination;
+
+  /// No description provided for @value_block_copy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy value'**
+  String get value_block_copy;
+
+  /// No description provided for @value_block_manufacturer.
+  ///
+  /// In en, this message translates to:
+  /// **'Manufacturer'**
+  String get value_block_manufacturer;
+
+  /// No description provided for @value_block_locked.
+  ///
+  /// In en, this message translates to:
+  /// **'Key needed'**
+  String get value_block_locked;
+
+  /// No description provided for @value_block_unread.
+  ///
+  /// In en, this message translates to:
+  /// **'Not read'**
+  String get value_block_unread;
+
+  /// No description provided for @value_block_data.
+  ///
+  /// In en, this message translates to:
+  /// **'Data'**
+  String get value_block_data;
+
+  /// No description provided for @value_block_wrong_card.
+  ///
+  /// In en, this message translates to:
+  /// **'Card or device changed. Scan the original card again before continuing.'**
+  String get value_block_wrong_card;
+
+  /// No description provided for @value_block_no_access.
+  ///
+  /// In en, this message translates to:
+  /// **'This operation needs a value block, a supported firmware command, and recovered keys with the required access.'**
+  String get value_block_no_access;
+
+  /// No description provided for @value_block_done_unverified.
+  ///
+  /// In en, this message translates to:
+  /// **'Card operation completed. Readback was unavailable; read the blocks again to verify the result.'**
+  String get value_block_done_unverified;
+
+  /// No description provided for @value_block_copy_mode.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy between blocks'**
+  String get value_block_copy_mode;
+
+  /// No description provided for @value_block_select_block.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a block'**
+  String get value_block_select_block;
+
+  /// No description provided for @gen4_intro.
+  ///
+  /// In en, this message translates to:
+  /// **'Ultimate / GTU cards only. All values are hexadecimal.'**
+  String get gen4_intro;
+
+  /// No description provided for @gen4_current_password.
+  ///
+  /// In en, this message translates to:
+  /// **'Current backdoor password (4 bytes)'**
+  String get gen4_current_password;
+
+  /// No description provided for @gen4_new_password.
+  ///
+  /// In en, this message translates to:
+  /// **'New backdoor password (4 bytes)'**
+  String get gen4_new_password;
+
+  /// No description provided for @gen4_read.
+  ///
+  /// In en, this message translates to:
+  /// **'Read configuration'**
+  String get gen4_read;
+
+  /// No description provided for @gen4_protocol.
+  ///
+  /// In en, this message translates to:
+  /// **'Emulated protocol'**
+  String get gen4_protocol;
+
+  /// No description provided for @gen4_uid_length.
+  ///
+  /// In en, this message translates to:
+  /// **'UID length (bytes)'**
+  String get gen4_uid_length;
+
+  /// No description provided for @gen4_shadow.
+  ///
+  /// In en, this message translates to:
+  /// **'Shadow mode'**
+  String get gen4_shadow;
+
+  /// No description provided for @gen4_prewrite.
+  ///
+  /// In en, this message translates to:
+  /// **'Pre-write'**
+  String get gen4_prewrite;
+
+  /// No description provided for @gen4_restore.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore'**
+  String get gen4_restore;
+
+  /// No description provided for @gen4_high_speed.
+  ///
+  /// In en, this message translates to:
+  /// **'Disabled / high speed'**
+  String get gen4_high_speed;
+
+  /// No description provided for @gen4_split.
+  ///
+  /// In en, this message translates to:
+  /// **'Split'**
+  String get gen4_split;
+
+  /// No description provided for @gen4_shadow_warning.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore may fail on 06A0 cards; Split is untested on older cards.'**
+  String get gen4_shadow_warning;
+
+  /// No description provided for @gen4_password_help.
+  ///
+  /// In en, this message translates to:
+  /// **'Save this password; it cannot be recovered.'**
+  String get gen4_password_help;
+
+  /// No description provided for @gen4_ats_help.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to 16 bytes, no CRC. Leave empty to disable.'**
+  String get gen4_ats_help;
+
+  /// No description provided for @gen4_sak_help.
+  ///
+  /// In en, this message translates to:
+  /// **'Avoid 04; 20 / 28 require ATS.'**
+  String get gen4_sak_help;
+
+  /// No description provided for @gen4_ul_mode.
+  ///
+  /// In en, this message translates to:
+  /// **'Ultralight / NTAG variant'**
+  String get gen4_ul_mode;
+
+  /// No description provided for @gen4_max_block.
+  ///
+  /// In en, this message translates to:
+  /// **'Maximum accessible block (00–FF)'**
+  String get gen4_max_block;
+
+  /// No description provided for @gen4_max_block_help.
+  ///
+  /// In en, this message translates to:
+  /// **'Last block: 3F for 1K, FF for 4K.'**
+  String get gen4_max_block_help;
+
+  /// No description provided for @gen4_block0.
+  ///
+  /// In en, this message translates to:
+  /// **'Direct writes to block 0'**
+  String get gen4_block0;
+
+  /// No description provided for @gen4_factory_default.
+  ///
+  /// In en, this message translates to:
+  /// **'Factory default'**
+  String get gen4_factory_default;
+
+  /// No description provided for @gen4_apply.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply configuration'**
+  String get gen4_apply;
+
+  /// No description provided for @gen4_confirm_write.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm write'**
+  String get gen4_confirm_write;
+
+  /// No description provided for @gen4_apply_warning.
+  ///
+  /// In en, this message translates to:
+  /// **'Write these settings? Protocol, UID length, ATS and selection parameters must agree with card memory. Incorrect values can prevent card selection. Keep this card in place until verification finishes.'**
+  String get gen4_apply_warning;
+
+  /// No description provided for @gen4_fuse_warning.
+  ///
+  /// In en, this message translates to:
+  /// **'This permanently locks these settings, including the password. You cannot change them again. Save the password before continuing.'**
+  String get gen4_fuse_warning;
+
+  /// No description provided for @gen4_permanent_lock.
+  ///
+  /// In en, this message translates to:
+  /// **'Permanently lock configuration'**
+  String get gen4_permanent_lock;
+
+  /// No description provided for @gen4_verified.
+  ///
+  /// In en, this message translates to:
+  /// **'Write verified by readback.'**
+  String get gen4_verified;
+
+  /// No description provided for @gen4_verify_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Write completed, but readback differs. Read the card again before continuing.'**
+  String get gen4_verify_failed;
+
+  /// No description provided for @gen4_written_read_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Configuration written. Readback pending; the current password has been updated.'**
+  String get gen4_written_read_failed;
+
+  /// No description provided for @gen4_uid_and_memory.
+  ///
+  /// In en, this message translates to:
+  /// **'UID and advanced memory access'**
+  String get gen4_uid_and_memory;
+
+  /// No description provided for @gen4_uid_help.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply protocol and UID length changes first.'**
+  String get gen4_uid_help;
+
+  /// No description provided for @gen4_uid_warning.
+  ///
+  /// In en, this message translates to:
+  /// **'Write the UID using the configuration last read? Apply UID length or protocol changes first. Other manufacturer and lock bytes are preserved. A multi-block write can partially complete if the card is removed.'**
+  String get gen4_uid_warning;
+
+  /// No description provided for @gen4_uid_written.
+  ///
+  /// In en, this message translates to:
+  /// **'UID written. Scan the card again to verify its identity.'**
+  String get gen4_uid_written;
+
+  /// No description provided for @gen4_write_uid.
+  ///
+  /// In en, this message translates to:
+  /// **'Write UID'**
+  String get gen4_write_uid;
+
+  /// No description provided for @gen4_block_address.
+  ///
+  /// In en, this message translates to:
+  /// **'Block address (1 hex byte)'**
+  String get gen4_block_address;
+
+  /// No description provided for @gen4_block_data.
+  ///
+  /// In en, this message translates to:
+  /// **'Block data (16 hex bytes)'**
+  String get gen4_block_data;
+
+  /// No description provided for @gen4_read_block.
+  ///
+  /// In en, this message translates to:
+  /// **'Read block'**
+  String get gen4_read_block;
+
+  /// No description provided for @gen4_write_block.
+  ///
+  /// In en, this message translates to:
+  /// **'Write block'**
+  String get gen4_write_block;
+
+  /// No description provided for @gen4_block_warning.
+  ///
+  /// In en, this message translates to:
+  /// **'Overwrite this 16-byte block? Manufacturer data, keys, access bits and lock bytes may be affected. This applies immediately.'**
+  String get gen4_block_warning;
+
+  /// No description provided for @gen4_hex_required.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter {bytes} bytes of hexadecimal.'**
+  String gen4_hex_required(Object bytes);
+
+  /// No description provided for @gen4_ultra_required.
+  ///
+  /// In en, this message translates to:
+  /// **'HF reader operations require a Chameleon Ultra.'**
+  String get gen4_ultra_required;
+
+  /// No description provided for @gen4_memory_setting.
+  ///
+  /// In en, this message translates to:
+  /// **'Memory-backed setting'**
+  String get gen4_memory_setting;
+
+  /// No description provided for @gen4_otp.
+  ///
+  /// In en, this message translates to:
+  /// **'OTP'**
+  String get gen4_otp;
+
+  /// No description provided for @gen4_ntag_password.
+  ///
+  /// In en, this message translates to:
+  /// **'NTAG password (not backdoor password)'**
+  String get gen4_ntag_password;
+
+  /// No description provided for @gen4_signature.
+  ///
+  /// In en, this message translates to:
+  /// **'Originality signature'**
+  String get gen4_signature;
+
+  /// No description provided for @gen4_read_setting.
+  ///
+  /// In en, this message translates to:
+  /// **'Read setting'**
+  String get gen4_read_setting;
+
+  /// No description provided for @gen4_write_setting.
+  ///
+  /// In en, this message translates to:
+  /// **'Write setting'**
+  String get gen4_write_setting;
+
+  /// No description provided for @gen4_memory_value_help.
+  ///
+  /// In en, this message translates to:
+  /// **'{length} hex bytes, starting at block {address}.'**
+  String gen4_memory_value_help(Object address, Object length);
+
+  /// No description provided for @gen4_pack_page.
+  ///
+  /// In en, this message translates to:
+  /// **'PACK page'**
+  String get gen4_pack_page;
+
+  /// No description provided for @gen4_pack_page_help.
+  ///
+  /// In en, this message translates to:
+  /// **'13 for 06A0 / 6666; E6 for other revisions.'**
+  String get gen4_pack_page_help;
+
+  /// No description provided for @gen4_confirm_lock.
+  ///
+  /// In en, this message translates to:
+  /// **'Lock permanently'**
+  String get gen4_confirm_lock;
+
+  /// No description provided for @cancel_recovery_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel this process?'**
+  String get cancel_recovery_title;
+
+  /// No description provided for @cancel_recovery_message.
+  ///
+  /// In en, this message translates to:
+  /// **'Keys already recovered will be kept. Calculations will be interrupted. Any device command already in progress will finish before stopping.'**
+  String get cancel_recovery_message;
+
+  /// No description provided for @continue_recovery.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep running'**
+  String get continue_recovery;
+
+  /// No description provided for @cancelling_recovery.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelling…'**
+  String get cancelling_recovery;
+
+  /// No description provided for @plugins.
+  ///
+  /// In en, this message translates to:
+  /// **'Plugins'**
+  String get plugins;
+
+  /// No description provided for @plugin_import.
+  ///
+  /// In en, this message translates to:
+  /// **'Import plugin'**
+  String get plugin_import;
+
+  /// No description provided for @plugin_create.
+  ///
+  /// In en, this message translates to:
+  /// **'Create plugin'**
+  String get plugin_create;
+
+  /// No description provided for @plugin_edit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit plugin'**
+  String get plugin_edit;
+
+  /// No description provided for @plugin_import_warning.
+  ///
+  /// In en, this message translates to:
+  /// **'Plugins execute Lua code and can read and change cards, saved data, device settings and emulator slots. Only import and run code you trust. Imported plugins do not run automatically.'**
+  String get plugin_import_warning;
+
+  /// No description provided for @plugin_export_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Export {name}'**
+  String plugin_export_title(Object name);
+
+  /// No description provided for @plugin_compress_export.
+  ///
+  /// In en, this message translates to:
+  /// **'Compress code and resources'**
+  String get plugin_compress_export;
+
+  /// No description provided for @plugin_empty.
+  ///
+  /// In en, this message translates to:
+  /// **'Create or import a Lua plugin to get started.'**
+  String get plugin_empty;
+
+  /// No description provided for @plugin_delete_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {name}?'**
+  String plugin_delete_title(Object name);
+
+  /// No description provided for @plugin_delete_message.
+  ///
+  /// In en, this message translates to:
+  /// **'This deletes the plugin and its resources.'**
+  String get plugin_delete_message;
+
+  /// No description provided for @plugin_lua_code.
+  ///
+  /// In en, this message translates to:
+  /// **'Lua code'**
+  String get plugin_lua_code;
+
+  /// No description provided for @plugin_resources_label.
+  ///
+  /// In en, this message translates to:
+  /// **'Resources (JSON object of key: text)'**
+  String get plugin_resources_label;
+
+  /// No description provided for @plugin_default_greeting.
+  ///
+  /// In en, this message translates to:
+  /// **'Hello from Lua!'**
+  String get plugin_default_greeting;
+
+  /// No description provided for @plugin_finished.
+  ///
+  /// In en, this message translates to:
+  /// **'Plugin finished.'**
+  String get plugin_finished;
+
+  /// No description provided for @plugin_stopping.
+  ///
+  /// In en, this message translates to:
+  /// **'Stopping; waiting for the current device operation to settle...'**
+  String get plugin_stopping;
+
+  /// No description provided for @plugin_running.
+  ///
+  /// In en, this message translates to:
+  /// **'Running plugin...'**
+  String get plugin_running;
+
+  /// No description provided for @plugin_dialog_title.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} - {kind}'**
+  String plugin_dialog_title(Object kind, Object name);
+
+  /// No description provided for @plugin_snackbar_text.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: {message}'**
+  String plugin_snackbar_text(Object message, Object name);
+
+  /// No description provided for @plugin_dialog_info.
+  ///
+  /// In en, this message translates to:
+  /// **'Info'**
+  String get plugin_dialog_info;
+
+  /// No description provided for @plugin_dialog_warning.
+  ///
+  /// In en, this message translates to:
+  /// **'Warning'**
+  String get plugin_dialog_warning;
+
+  /// No description provided for @plugin_dialog_error.
+  ///
+  /// In en, this message translates to:
+  /// **'Error'**
+  String get plugin_dialog_error;
+
+  /// No description provided for @plugin_dialog_input.
+  ///
+  /// In en, this message translates to:
+  /// **'Input'**
+  String get plugin_dialog_input;
+
+  /// No description provided for @plugin_default_card_name.
+  ///
+  /// In en, this message translates to:
+  /// **'Plugin read'**
+  String get plugin_default_card_name;
+
+  /// No description provided for @plugin_default_dictionary_name.
+  ///
+  /// In en, this message translates to:
+  /// **'Plugin keys'**
+  String get plugin_default_dictionary_name;
+
+  /// No description provided for @plugin_imported_dictionary_name.
+  ///
+  /// In en, this message translates to:
+  /// **'Imported dictionary'**
+  String get plugin_imported_dictionary_name;
+
+  /// No description provided for @plugin_error_name.
+  ///
+  /// In en, this message translates to:
+  /// **'Plugin name must contain 1-200 characters'**
+  String get plugin_error_name;
+
+  /// No description provided for @plugin_error_color.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid plugin color'**
+  String get plugin_error_color;
+
+  /// No description provided for @plugin_error_data_size.
+  ///
+  /// In en, this message translates to:
+  /// **'Plugin data exceeds 8 MiB'**
+  String get plugin_error_data_size;
+
+  /// No description provided for @plugin_error_file_size.
+  ///
+  /// In en, this message translates to:
+  /// **'Plugin file is too large'**
+  String get plugin_error_file_size;
+
+  /// No description provided for @plugin_error_format.
+  ///
+  /// In en, this message translates to:
+  /// **'Unsupported plugin format or version'**
+  String get plugin_error_format;
+
+  /// No description provided for @plugin_error_expanded_size.
+  ///
+  /// In en, this message translates to:
+  /// **'Expanded plugin exceeds 8 MiB'**
+  String get plugin_error_expanded_size;
+
+  /// No description provided for @plugin_error_encoding.
+  ///
+  /// In en, this message translates to:
+  /// **'Unsupported plugin encoding'**
+  String get plugin_error_encoding;
+
+  /// No description provided for @plugin_error_save.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save plugins'**
+  String get plugin_error_save;
+
+  /// No description provided for @plugin_stopped.
+  ///
+  /// In en, this message translates to:
+  /// **'Plugin stopped'**
+  String get plugin_stopped;
+
+  /// No description provided for @plugin_error_bytes.
+  ///
+  /// In en, this message translates to:
+  /// **'Bytes must be 0-255'**
+  String get plugin_error_bytes;
+
+  /// No description provided for @plugin_error_codec.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown codec'**
+  String get plugin_error_codec;
+
+  /// No description provided for @plugin_error_isolate.
+  ///
+  /// In en, this message translates to:
+  /// **'Lua isolate failed: {detail}'**
+  String plugin_error_isolate(Object detail);
+
+  /// No description provided for @plugin_error_resource_key.
+  ///
+  /// In en, this message translates to:
+  /// **'Resource key must be text'**
+  String get plugin_error_resource_key;
+
+  /// No description provided for @plugin_error_resource.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown resource: {key}'**
+  String plugin_error_resource(Object key);
+
+  /// No description provided for @plugin_error_hf_slot.
+  ///
+  /// In en, this message translates to:
+  /// **'slots.read requires an HF card type'**
+  String get plugin_error_hf_slot;
+
+  /// No description provided for @plugin_error_connection.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect a Chameleon in normal mode first'**
+  String get plugin_error_connection;
+
+  /// No description provided for @plugin_error_method.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown API method: {method}'**
+  String plugin_error_method(Object method);
+
+  /// No description provided for @plugin_error_emulator_type.
+  ///
+  /// In en, this message translates to:
+  /// **'Unsupported emulator card type'**
+  String get plugin_error_emulator_type;
+
+  /// No description provided for @plugin_error_no_hf_card.
+  ///
+  /// In en, this message translates to:
+  /// **'No HF card found'**
+  String get plugin_error_no_hf_card;
+
+  /// No description provided for @plugin_error_card_type.
+  ///
+  /// In en, this message translates to:
+  /// **'Unsupported card type'**
+  String get plugin_error_card_type;
+
+  /// No description provided for @plugin_error_incompatible_card.
+  ///
+  /// In en, this message translates to:
+  /// **'Incompatible target card'**
+  String get plugin_error_incompatible_card;
+
+  /// No description provided for @plugin_error_write_method.
+  ///
+  /// In en, this message translates to:
+  /// **'No compatible write method found'**
+  String get plugin_error_write_method;
+
+  /// No description provided for @plugin_error_no_classic_card.
+  ///
+  /// In en, this message translates to:
+  /// **'No MIFARE Classic card found'**
+  String get plugin_error_no_classic_card;
+
+  /// No description provided for @plugin_error_input_type.
+  ///
+  /// In en, this message translates to:
+  /// **'Unsupported input type'**
+  String get plugin_error_input_type;
+
+  /// No description provided for @plugin_error_choices.
+  ///
+  /// In en, this message translates to:
+  /// **'choices must not be empty'**
+  String get plugin_error_choices;
+
+  /// No description provided for @plugin_error_result.
+  ///
+  /// In en, this message translates to:
+  /// **'Unsupported API result: {type}'**
+  String plugin_error_result(Object type);
+
+  /// No description provided for @plugin_error_key_type.
+  ///
+  /// In en, this message translates to:
+  /// **'keyType must be 0x60 or 0x61'**
+  String get plugin_error_key_type;
+
+  /// No description provided for @plugin_error_nonce_records.
+  ///
+  /// In en, this message translates to:
+  /// **'Expected a six-byte header followed by nine-byte nonce records'**
+  String get plugin_error_nonce_records;
+
+  /// No description provided for @plugin_error_hex_field.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid 64-bit hex field: {key}'**
+  String plugin_error_hex_field(Object key);
+
+  /// No description provided for @plugin_error_integer_field.
+  ///
+  /// In en, this message translates to:
+  /// **'{key} must be an exact nonnegative integer or 64-bit hex string'**
+  String plugin_error_integer_field(Object key);
+
+  /// No description provided for @plugin_error_export_formats.
+  ///
+  /// In en, this message translates to:
+  /// **'Supported export formats: json, bin'**
+  String get plugin_error_export_formats;
+
+  /// No description provided for @plugin_error_card_tag.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown card tag'**
+  String get plugin_error_card_tag;
+
+  /// No description provided for @plugin_error_dictionary_keys.
+  ///
+  /// In en, this message translates to:
+  /// **'Dictionary keys must have a uniform length of 4, 6 or 16 bytes; keyLength counts hex characters'**
+  String get plugin_error_dictionary_keys;
+
+  /// No description provided for @plugin_error_import_formats.
+  ///
+  /// In en, this message translates to:
+  /// **'Supported import formats: json, pm3, flipperNfc, flipperRfid, mct'**
+  String get plugin_error_import_formats;
+
+  /// No description provided for @plugin_error_saved_name.
+  ///
+  /// In en, this message translates to:
+  /// **'Name must not be empty'**
+  String get plugin_error_saved_name;
+
+  /// No description provided for @plugin_error_saved_id.
+  ///
+  /// In en, this message translates to:
+  /// **'ID must not be empty'**
+  String get plugin_error_saved_id;
+
+  /// No description provided for @plugin_error_saved_color.
+  ///
+  /// In en, this message translates to:
+  /// **'Color must be #RRGGBB'**
+  String get plugin_error_saved_color;
+
+  /// No description provided for @plugin_error_folder.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown folder: {id}'**
+  String plugin_error_folder(Object id);
+
+  /// No description provided for @plugin_error_folder_ids.
+  ///
+  /// In en, this message translates to:
+  /// **'Duplicate folder IDs'**
+  String get plugin_error_folder_ids;
+
+  /// No description provided for @plugin_error_folder_cycle.
+  ///
+  /// In en, this message translates to:
+  /// **'Folder hierarchy must not contain cycles'**
+  String get plugin_error_folder_cycle;
+
+  /// No description provided for @plugin_error_parent_folder.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown parent folder: {id}'**
+  String plugin_error_parent_folder(Object id);
+
+  /// No description provided for @plugin_error_bundle_folders.
+  ///
+  /// In en, this message translates to:
+  /// **'Folder bundle contains unrelated folders'**
+  String get plugin_error_bundle_folders;
+
+  /// No description provided for @plugin_error_bundle_item.
+  ///
+  /// In en, this message translates to:
+  /// **'Item references a folder outside the bundle'**
+  String get plugin_error_bundle_item;
+
+  /// No description provided for @plugin_error_language.
+  ///
+  /// In en, this message translates to:
+  /// **'Unsupported language: {language}'**
+  String plugin_error_language(Object language);
+
+  /// No description provided for @plugin_error_sidebar.
+  ///
+  /// In en, this message translates to:
+  /// **'Unsupported sidebar mode'**
+  String get plugin_error_sidebar;
+
+  /// No description provided for @plugin_error_setting.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown GUI setting: {setting}'**
+  String plugin_error_setting(Object setting);
+
+  /// No description provided for @continue_action.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get continue_action;
+
+  /// No description provided for @export.
+  ///
+  /// In en, this message translates to:
+  /// **'Export'**
+  String get export;
+
+  /// No description provided for @edit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get edit;
+
+  /// No description provided for @description.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get description;
+
+  /// No description provided for @color.
+  ///
+  /// In en, this message translates to:
+  /// **'Color'**
+  String get color;
+
+  /// No description provided for @stop.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get stop;
+
+  /// No description provided for @plugin_load_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Plugins could not be loaded. Changes are disabled to protect saved plugins.'**
+  String get plugin_load_failed;
 }
 
 class _AppLocalizationsDelegate
@@ -3737,29 +5057,30 @@ class _AppLocalizationsDelegate
 
   @override
   bool isSupported(Locale locale) => <String>[
-        'bg',
-        'ca',
-        'cs',
-        'da',
-        'de',
-        'el',
-        'en',
-        'es',
-        'fr',
-        'he',
-        'it',
-        'ko',
-        'nl',
-        'no',
-        'pl',
-        'pt',
-        'ro',
-        'ru',
-        'th',
-        'tr',
-        'uk',
-        'zh'
-      ].contains(locale.languageCode);
+    'bg',
+    'ca',
+    'cs',
+    'da',
+    'de',
+    'el',
+    'en',
+    'es',
+    'fr',
+    'he',
+    'hu',
+    'it',
+    'ko',
+    'nl',
+    'no',
+    'pl',
+    'pt',
+    'ro',
+    'ru',
+    'th',
+    'tr',
+    'uk',
+    'zh',
+  ].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
@@ -3824,6 +5145,8 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
       return AppLocalizationsFr();
     case 'he':
       return AppLocalizationsHe();
+    case 'hu':
+      return AppLocalizationsHu();
     case 'it':
       return AppLocalizationsIt();
     case 'ko':
@@ -3851,8 +5174,9 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
   }
 
   throw FlutterError(
-      'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
-      'an issue with the localizations generation tool. Please file an issue '
-      'on GitHub with a reproducible sample app and the gen-l10n configuration '
-      'that was used.');
+    'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+    'an issue with the localizations generation tool. Please file an issue '
+    'on GitHub with a reproducible sample app and the gen-l10n configuration '
+    'that was used.',
+  );
 }

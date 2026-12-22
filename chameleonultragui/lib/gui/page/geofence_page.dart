@@ -147,12 +147,12 @@ class GeofencePageState extends State<GeofencePage> {
 
   Future<void> _importGeofences() async {
     try {
-      final picked = await FilePicker.pickFiles(
+      final picked = await FilePicker.pickFile(
           dialogTitle: '选择围栏配置 / Select geofence file',
           type: FileType.custom,
           allowedExtensions: ['json']);
-      if (picked == null || picked.files.isEmpty) return;
-      final content = await File(picked.files.first.path!).readAsString();
+      if (picked == null || picked.path == null) return;
+      final content = await File(picked.path!).readAsString();
       final imported = geofencesFromJsonString(content);
       if (imported.isEmpty) {
         if (mounted) {

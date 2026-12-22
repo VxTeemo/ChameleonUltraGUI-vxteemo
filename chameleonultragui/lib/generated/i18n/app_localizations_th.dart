@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -1711,7 +1712,11 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String hf_sniff_nonce_exchange_value(
-      Object ar, Object index, Object nr, Object nt) {
+    Object ar,
+    Object index,
+    Object nr,
+    Object nt,
+  ) {
     return '[$index] nt=$nt  nr=$nr  ar=$ar';
   }
 
@@ -2015,8 +2020,759 @@ class AppLocalizationsTh extends AppLocalizations {
   String get field_generator => 'Field generator';
 
   @override
-  String get view_dump => 'View dump';
+  String get view_dump => 'ดูข้อมูล Dump';
 
   @override
   String get fw_download_source => 'Firmware source:';
+
+  @override
+  String get enable_vanity_sak => 'เปิดใช้ SAK จำลอง';
+
+  @override
+  String get enable_vanity_sak_tooltip =>
+      'เมื่อเปิดใช้งาน ระบบจะเพิ่มค่า SAK ที่เก็บไว้ในบล็อก 0 ขึ้น 0x80 เพื่อเลียนแบบบัตรของแท้ โดยเฉพาะบัตรที่มี UID 7 ไบต์\nฟังก์ชันนี้จะเปิดเป็นค่าเริ่มต้นสำหรับบัตร UID 7 ไบต์ และปิดไว้สำหรับบัตร UID 4 ไบต์ เนื่องจากบางบัตรตอบกลับไบต์นี้ตามค่าเดิม';
+
+  @override
+  String get ulc_write_lock_and_counter =>
+      'เขียนค่า Lock Bytes และ Counter (ไม่สามารถย้อนกลับได้)';
+
+  @override
+  String get long_press_threshold => 'ระยะเวลากดค้างขั้นต่ำ (มิลลิวินาที)';
+
+  @override
+  String get nfc_field_generator => 'ตัวสร้างสนาม NFC';
+
+  @override
+  String battery_condition(Object condition) {
+    return 'สภาพ: $condition';
+  }
+
+  @override
+  String get battery_condition_critical => 'วิกฤต';
+
+  @override
+  String get battery_condition_low => 'ต่ำ';
+
+  @override
+  String get battery_condition_fair => 'พอใช้';
+
+  @override
+  String get battery_condition_good => 'ดี';
+
+  @override
+  String get battery_condition_excellent => 'ดีเยี่ยม';
+
+  @override
+  String get battery_condition_unknown => 'ไม่ทราบ';
+
+  @override
+  String get advanced => 'ขั้นสูง';
+
+  @override
+  String get raw_hf => 'คำสั่ง HF แบบดิบ';
+
+  @override
+  String get raw_device => 'คำสั่งอุปกรณ์';
+
+  @override
+  String get raw_hf_description =>
+      'รับส่งเฟรมข้อมูลดิบตามมาตรฐาน ISO 14443-A กับบัตร';
+
+  @override
+  String get raw_device_description =>
+      'ส่งคำสั่งเฟิร์มแวร์โดยระบุรหัสตัวเลข แล้วตรวจสอบสถานะและข้อมูล';
+
+  @override
+  String get raw_ultra_required =>
+      'คำสั่งเครื่องอ่าน HF ต้องใช้ Chameleon Ultra';
+
+  @override
+  String get raw_command => 'รหัสคำสั่ง';
+
+  @override
+  String get raw_payload => 'ข้อมูลที่ส่ง (ฐานสิบหก)';
+
+  @override
+  String get raw_timeout => 'ระยะเวลารอสูงสุด (มิลลิวินาที)';
+
+  @override
+  String get raw_crc_bytes =>
+      'การต่อท้าย CRC ต้องมีข้อมูลที่มีความยาวอย่างน้อย 1 ไบต์ และไม่มีไบต์ที่ระบุไม่ครบ';
+
+  @override
+  String get raw_bits => 'จำนวนบิต (ไม่จำเป็นต้องระบุ)';
+
+  @override
+  String get raw_bits_help => 'อัตโนมัติ';
+
+  @override
+  String get raw_send => 'ส่ง';
+
+  @override
+  String get raw_status => 'สถานะ';
+
+  @override
+  String get raw_activate_rf => 'เปิดสนาม RF';
+
+  @override
+  String get raw_wait_response => 'รอการตอบกลับจากบัตร';
+
+  @override
+  String get raw_append_crc => 'ต่อท้าย CRC';
+
+  @override
+  String get raw_auto_select => 'เลือกบัตรโดยอัตโนมัติ';
+
+  @override
+  String get raw_keep_rf => 'เปิดสนาม RF ค้างไว้';
+
+  @override
+  String get raw_check_crc => 'ตรวจสอบ CRC ของข้อมูลตอบกลับ';
+
+  @override
+  String raw_invalid_number(Object lower, Object upper) {
+    return 'โปรดกรอกตัวเลขตั้งแต่ $lower ถึง $upper';
+  }
+
+  @override
+  String raw_invalid_hex(Object max) {
+    return 'ใส่ข้อมูลฐานสิบหกให้ครบทุกไบต์ สูงสุด $max ไบต์';
+  }
+
+  @override
+  String get card_number => 'หมายเลขบัตร';
+
+  @override
+  String get t55xx_block_editor => 'ตัวแก้ไขบล็อก T55xx';
+
+  @override
+  String get t55xx_block_editor_description =>
+      'เขียนบล็อกข้อมูลดิบขนาด 32 บิตลงแท็ก T55xx';
+
+  @override
+  String get t55xx_block_editor_unsupported =>
+      'เฟิร์มแวร์นี้ไม่รองรับการเขียนข้อมูลดิบลง T55xx โปรดอัปเดตเฟิร์มแวร์และใช้ Chameleon Ultra';
+
+  @override
+  String get t55xx_block_editor_checking =>
+      'กำลังตรวจสอบว่าเฟิร์มแวร์รองรับหรือไม่…';
+
+  @override
+  String get t55xx_block_editor_page => 'หน้า';
+
+  @override
+  String get t55xx_block_editor_data => 'ข้อมูลบล็อก (เลขฐานสิบหก 8 หลัก)';
+
+  @override
+  String get t55xx_block_editor_use_password => 'ยืนยันตัวตนด้วยรหัสผ่าน';
+
+  @override
+  String get t55xx_block_editor_sent =>
+      'ดำเนินการส่งคำสั่งเขียนเสร็จแล้ว แต่ยังไม่ได้ตรวจสอบข้อมูลในแท็ก';
+
+  @override
+  String get lf_capture_source => 'แหล่งที่มาของสัญญาณ';
+
+  @override
+  String get lf_capture_sniff => 'ดักจับสัญญาณจากสนาม LF (ตามเวลาที่กำหนด)';
+
+  @override
+  String get lf_capture_adc =>
+      'อ่านสัญญาณ LF ผ่าน ADC (เปิดสนามของเครื่องอ่าน)';
+
+  @override
+  String get lf_plot_start => 'ตำแหน่งตัวอย่างแรกที่จะแสดงบนกราฟ (นับจาก 0)';
+
+  @override
+  String get lf_plot_length => 'จำนวนตัวอย่างที่จะแสดงบนกราฟ';
+
+  @override
+  String lf_plot_range(Object end, Object start) {
+    return 'ช่วงตัวอย่าง: $start ถึงก่อนตำแหน่ง $end (8 µs ต่อตัวอย่าง)';
+  }
+
+  @override
+  String get lf_hex_length => 'จำนวนตัวอย่างที่จะแสดงและคัดลอกในรูปแบบฐานสิบหก';
+
+  @override
+  String get lf_sample_range_invalid => 'โปรดกรอกจำนวนตัวอย่างที่ถูกต้อง';
+
+  @override
+  String get lf_adc_firmware_unsupported =>
+      'เฟิร์มแวร์นี้ไม่รองรับการอ่าน LF ผ่าน ADC โปรดอัปเดตเฟิร์มแวร์เพื่อใช้งาน';
+
+  @override
+  String get lf_adc_capture_in_progress =>
+      'กำลังอ่านตัวอย่างสัญญาณ LF ผ่าน ADC…';
+
+  @override
+  String get lf_adc_binary => 'ระดับสัญญาณไบนารี (เป็น 1 เมื่อ ADC ≥ 0xBF)';
+
+  @override
+  String get hf_tool_unsupported =>
+      'เฟิร์มแวร์นี้ไม่รองรับเครื่องมือ HF นี้ โปรดอัปเดตเฟิร์มแวร์ของอุปกรณ์';
+
+  @override
+  String get hf_auth_trace => 'บันทึกการรับส่งข้อมูลยืนยันตัวตนแบบ Active';
+
+  @override
+  String get hf_auth_description =>
+      'ยืนยันตัวตนด้วยคีย์ MIFARE Classic ที่ทราบค่า แล้วตรวจสอบข้อมูลที่รับส่ง';
+
+  @override
+  String get hf_auth_block => 'บล็อก (0–255)';
+
+  @override
+  String get hf_auth_key_type => 'ประเภทคีย์';
+
+  @override
+  String get hf_auth_key => 'คีย์ (6 ไบต์, ฐานสิบหก)';
+
+  @override
+  String hf_auth_status(Object status) {
+    return 'สถานะการยืนยันตัวตน: 0x$status (0 = สำเร็จ)';
+  }
+
+  @override
+  String get hf_auth_prompt =>
+      'บันทึกข้อมูลที่รับส่งระหว่างการยืนยันตัวตนกับบัตรโดยใช้คีย์ที่ทราบค่า';
+
+  @override
+  String get hf_auth_timeout_help =>
+      'ระบุเวลาได้ตั้งแต่ 1 ถึง 30000 มิลลิวินาที โดยจะค้นหาบัตรก่อนยืนยันตัวตน';
+
+  @override
+  String get live_value_blocks => 'Value Blocks บนบัตรจริง';
+
+  @override
+  String get value_block_write => 'เขียนค่า';
+
+  @override
+  String get value_block_increment => 'เพิ่มค่า';
+
+  @override
+  String get value_block_decrement => 'ลดค่า';
+
+  @override
+  String get value_block_done => 'ดำเนินการกับบัตรเรียบร้อยแล้ว';
+
+  @override
+  String get value_block_failed =>
+      'เขียนข้อมูลลงบัตรไม่สำเร็จ โปรดตรวจสอบคีย์และเงื่อนไขการเข้าถึง';
+
+  @override
+  String get value_block_unsupported =>
+      'เฟิร์มแวร์ของอุปกรณ์ที่เชื่อมต่อไม่รองรับการดำเนินการนี้ หรือไม่สามารถอ่านข้อมูลฟังก์ชันที่รองรับได้';
+
+  @override
+  String get value_block_tool_description =>
+      'กู้คืนคีย์และจัดการ Value Block บนบัตร MIFARE Classic โดยตรง';
+
+  @override
+  String get value_block_scan => 'สแกนบัตร';
+
+  @override
+  String get value_block_scan_classic =>
+      'วางบัตร MIFARE Classic บนเครื่องอ่านแล้วสแกน';
+
+  @override
+  String get value_block_layout => 'โครงสร้างบัตร';
+
+  @override
+  String get value_block_refresh => 'อ่านบล็อก';
+
+  @override
+  String get value_block_select_source => 'ต้นทาง';
+
+  @override
+  String get value_block_select_destination => 'ปลายทาง';
+
+  @override
+  String get value_block_copy => 'คัดลอกค่า';
+
+  @override
+  String get value_block_manufacturer => 'ผู้ผลิต';
+
+  @override
+  String get value_block_locked => 'ต้องใช้คีย์';
+
+  @override
+  String get value_block_unread => 'ยังไม่ได้อ่าน';
+
+  @override
+  String get value_block_data => 'ข้อมูล';
+
+  @override
+  String get value_block_wrong_card =>
+      'บัตรหรืออุปกรณ์เปลี่ยนไป โปรดสแกนบัตรเดิมอีกครั้งก่อนดำเนินการต่อ';
+
+  @override
+  String get value_block_no_access =>
+      'การดำเนินการนี้ต้องใช้ Value Block คำสั่งที่เฟิร์มแวร์รองรับ และคีย์ที่กู้คืนได้ซึ่งมีสิทธิ์เข้าถึงตามที่กำหนด';
+
+  @override
+  String get value_block_done_unverified =>
+      'ดำเนินการกับบัตรเรียบร้อยแล้ว แต่ไม่สามารถอ่านข้อมูลกลับเพื่อตรวจสอบได้ โปรดอ่านบล็อกอีกครั้งเพื่อยืนยันผล';
+
+  @override
+  String get value_block_copy_mode => 'คัดลอกระหว่างบล็อก';
+
+  @override
+  String get value_block_select_block => 'เลือกบล็อก';
+
+  @override
+  String get gen4_intro =>
+      'ใช้กับบัตร Ultimate / GTU เท่านั้น ค่าทั้งหมดเป็นเลขฐานสิบหก';
+
+  @override
+  String get gen4_current_password => 'รหัสผ่าน Backdoor ปัจจุบัน (4 ไบต์)';
+
+  @override
+  String get gen4_new_password => 'รหัสผ่าน Backdoor ใหม่ (4 ไบต์)';
+
+  @override
+  String get gen4_read => 'อ่านการตั้งค่า';
+
+  @override
+  String get gen4_protocol => 'โปรโตคอลที่จำลอง';
+
+  @override
+  String get gen4_uid_length => 'ความยาว UID (ไบต์)';
+
+  @override
+  String get gen4_shadow => 'โหมด Shadow';
+
+  @override
+  String get gen4_prewrite => 'Pre-write';
+
+  @override
+  String get gen4_restore => 'Restore';
+
+  @override
+  String get gen4_high_speed => 'ปิดใช้งาน / ความเร็วสูง';
+
+  @override
+  String get gen4_split => 'Split';
+
+  @override
+  String get gen4_shadow_warning =>
+      'โหมด Restore อาจใช้ไม่ได้กับบัตร 06A0 ส่วนโหมด Split ยังไม่ได้ทดสอบกับบัตรรุ่นเก่า';
+
+  @override
+  String get gen4_password_help =>
+      'โปรดจดหรือบันทึกรหัสผ่านนี้ไว้ เนื่องจากไม่สามารถกู้คืนได้';
+
+  @override
+  String get gen4_ats_help =>
+      'สูงสุด 16 ไบต์ ไม่รวม CRC เว้นว่างเพื่อปิดใช้งาน';
+
+  @override
+  String get gen4_sak_help => 'หลีกเลี่ยงค่า 04 ส่วนค่า 20 / 28 ต้องมี ATS';
+
+  @override
+  String get gen4_ul_mode => 'ชนิดย่อยของ Ultralight / NTAG';
+
+  @override
+  String get gen4_max_block => 'หมายเลขบล็อกสูงสุดที่เข้าถึงได้ (00–FF)';
+
+  @override
+  String get gen4_max_block_help =>
+      'บล็อกสุดท้าย: 3F สำหรับ 1K และ FF สำหรับ 4K';
+
+  @override
+  String get gen4_block0 => 'เขียนข้อมูลลงบล็อก 0 โดยตรง';
+
+  @override
+  String get gen4_factory_default => 'ค่าเริ่มต้นจากโรงงาน';
+
+  @override
+  String get gen4_apply => 'ใช้การตั้งค่า';
+
+  @override
+  String get gen4_confirm_write => 'ยืนยันการเขียน';
+
+  @override
+  String get gen4_apply_warning =>
+      'ต้องการเขียนการตั้งค่าเหล่านี้หรือไม่ โปรโตคอล ความยาว UID ค่า ATS และพารามิเตอร์การเลือกบัตรต้องสอดคล้องกับข้อมูลในหน่วยความจำของบัตร ค่าที่ไม่ถูกต้องอาจทำให้เลือกบัตรไม่ได้ โปรดวางบัตรไว้จนกว่าจะตรวจสอบเสร็จ';
+
+  @override
+  String get gen4_fuse_warning =>
+      'การดำเนินการนี้จะล็อกการตั้งค่าเหล่านี้รวมถึงรหัสผ่านอย่างถาวร และจะไม่สามารถแก้ไขได้อีก โปรดจดหรือบันทึกรหัสผ่านไว้ก่อนดำเนินการต่อ';
+
+  @override
+  String get gen4_permanent_lock => 'ล็อกการตั้งค่าอย่างถาวร';
+
+  @override
+  String get gen4_verified =>
+      'อ่านข้อมูลกลับและตรวจสอบแล้วว่าตรงกับข้อมูลที่เขียน';
+
+  @override
+  String get gen4_verify_failed =>
+      'เขียนข้อมูลเสร็จแล้ว แต่ข้อมูลที่อ่านกลับมาไม่ตรงกัน โปรดอ่านบัตรอีกครั้งก่อนดำเนินการต่อ';
+
+  @override
+  String get gen4_written_read_failed =>
+      'เขียนการตั้งค่าแล้ว แต่ยังไม่ได้อ่านข้อมูลกลับเพื่อตรวจสอบ รหัสผ่านปัจจุบันได้รับการอัปเดตแล้ว';
+
+  @override
+  String get gen4_uid_and_memory => 'UID และการเข้าถึงหน่วยความจำขั้นสูง';
+
+  @override
+  String get gen4_uid_help => 'บันทึกการเปลี่ยนแปลงโปรโตคอลและความยาว UID ก่อน';
+
+  @override
+  String get gen4_uid_warning =>
+      'ต้องการเขียน UID โดยใช้การตั้งค่าที่อ่านล่าสุดหรือไม่ หากเปลี่ยนความยาว UID หรือโปรโตคอล ให้บันทึกการเปลี่ยนแปลงเหล่านั้นก่อน ข้อมูลผู้ผลิตและ Lock Bytes ส่วนอื่นจะคงเดิม หากนำบัตรออกระหว่างเขียนหลายบล็อก อาจเขียนสำเร็จเพียงบางบล็อก';
+
+  @override
+  String get gen4_uid_written =>
+      'เขียน UID แล้ว โปรดสแกนบัตรอีกครั้งเพื่อตรวจสอบข้อมูลระบุตัวบัตร';
+
+  @override
+  String get gen4_write_uid => 'เขียน UID';
+
+  @override
+  String get gen4_block_address => 'ตำแหน่งบล็อก (เลขฐานสิบหก 1 ไบต์)';
+
+  @override
+  String get gen4_block_data => 'ข้อมูลบล็อก (เลขฐานสิบหก 16 ไบต์)';
+
+  @override
+  String get gen4_read_block => 'อ่านบล็อก';
+
+  @override
+  String get gen4_write_block => 'เขียนบล็อก';
+
+  @override
+  String get gen4_block_warning =>
+      'ต้องการเขียนทับบล็อกขนาด 16 ไบต์นี้หรือไม่ การดำเนินการนี้อาจส่งผลต่อข้อมูลผู้ผลิต คีย์ บิตสิทธิ์การเข้าถึง และ Lock Bytes โดยจะมีผลทันที';
+
+  @override
+  String gen4_hex_required(Object bytes) {
+    return 'ใส่ข้อมูลฐานสิบหกจำนวน $bytes ไบต์';
+  }
+
+  @override
+  String get gen4_ultra_required =>
+      'การใช้งานเครื่องอ่าน HF ต้องใช้ Chameleon Ultra';
+
+  @override
+  String get gen4_memory_setting => 'การตั้งค่าที่เก็บในหน่วยความจำ';
+
+  @override
+  String get gen4_otp => 'OTP';
+
+  @override
+  String get gen4_ntag_password => 'รหัสผ่าน NTAG (ไม่ใช่รหัสผ่าน Backdoor)';
+
+  @override
+  String get gen4_signature => 'ลายเซ็นยืนยันความแท้';
+
+  @override
+  String get gen4_read_setting => 'อ่านค่าการตั้งค่า';
+
+  @override
+  String get gen4_write_setting => 'เขียนค่าการตั้งค่า';
+
+  @override
+  String gen4_memory_value_help(Object address, Object length) {
+    return 'ข้อมูลฐานสิบหก $length ไบต์ เริ่มที่บล็อก $address';
+  }
+
+  @override
+  String get gen4_pack_page => 'หน้า PACK';
+
+  @override
+  String get gen4_pack_page_help =>
+      '13 สำหรับรุ่น 06A0 / 6666 และ E6 สำหรับรุ่นอื่น';
+
+  @override
+  String get gen4_confirm_lock => 'ล็อกอย่างถาวร';
+
+  @override
+  String get cancel_recovery_title => 'Cancel this process?';
+
+  @override
+  String get cancel_recovery_message =>
+      'Keys already recovered will be kept. Calculations will be interrupted. Any device command already in progress will finish before stopping.';
+
+  @override
+  String get continue_recovery => 'Keep running';
+
+  @override
+  String get cancelling_recovery => 'Cancelling…';
+
+  @override
+  String get plugins => 'Plugins';
+
+  @override
+  String get plugin_import => 'Import plugin';
+
+  @override
+  String get plugin_create => 'Create plugin';
+
+  @override
+  String get plugin_edit => 'Edit plugin';
+
+  @override
+  String get plugin_import_warning =>
+      'Plugins execute Lua code and can read and change cards, saved data, device settings and emulator slots. Only import and run code you trust. Imported plugins do not run automatically.';
+
+  @override
+  String plugin_export_title(Object name) {
+    return 'Export $name';
+  }
+
+  @override
+  String get plugin_compress_export => 'Compress code and resources';
+
+  @override
+  String get plugin_empty => 'Create or import a Lua plugin to get started.';
+
+  @override
+  String plugin_delete_title(Object name) {
+    return 'Delete $name?';
+  }
+
+  @override
+  String get plugin_delete_message =>
+      'This deletes the plugin and its resources.';
+
+  @override
+  String get plugin_lua_code => 'Lua code';
+
+  @override
+  String get plugin_resources_label => 'Resources (JSON object of key: text)';
+
+  @override
+  String get plugin_default_greeting => 'Hello from Lua!';
+
+  @override
+  String get plugin_finished => 'Plugin finished.';
+
+  @override
+  String get plugin_stopping =>
+      'Stopping; waiting for the current device operation to settle...';
+
+  @override
+  String get plugin_running => 'Running plugin...';
+
+  @override
+  String plugin_dialog_title(Object kind, Object name) {
+    return '$name - $kind';
+  }
+
+  @override
+  String plugin_snackbar_text(Object message, Object name) {
+    return '$name: $message';
+  }
+
+  @override
+  String get plugin_dialog_info => 'Info';
+
+  @override
+  String get plugin_dialog_warning => 'Warning';
+
+  @override
+  String get plugin_dialog_error => 'Error';
+
+  @override
+  String get plugin_dialog_input => 'Input';
+
+  @override
+  String get plugin_default_card_name => 'Plugin read';
+
+  @override
+  String get plugin_default_dictionary_name => 'Plugin keys';
+
+  @override
+  String get plugin_imported_dictionary_name => 'Imported dictionary';
+
+  @override
+  String get plugin_error_name => 'Plugin name must contain 1-200 characters';
+
+  @override
+  String get plugin_error_color => 'Invalid plugin color';
+
+  @override
+  String get plugin_error_data_size => 'Plugin data exceeds 8 MiB';
+
+  @override
+  String get plugin_error_file_size => 'Plugin file is too large';
+
+  @override
+  String get plugin_error_format => 'Unsupported plugin format or version';
+
+  @override
+  String get plugin_error_expanded_size => 'Expanded plugin exceeds 8 MiB';
+
+  @override
+  String get plugin_error_encoding => 'Unsupported plugin encoding';
+
+  @override
+  String get plugin_error_save => 'Could not save plugins';
+
+  @override
+  String get plugin_stopped => 'Plugin stopped';
+
+  @override
+  String get plugin_error_bytes => 'Bytes must be 0-255';
+
+  @override
+  String get plugin_error_codec => 'Unknown codec';
+
+  @override
+  String plugin_error_isolate(Object detail) {
+    return 'Lua isolate failed: $detail';
+  }
+
+  @override
+  String get plugin_error_resource_key => 'Resource key must be text';
+
+  @override
+  String plugin_error_resource(Object key) {
+    return 'Unknown resource: $key';
+  }
+
+  @override
+  String get plugin_error_hf_slot => 'slots.read requires an HF card type';
+
+  @override
+  String get plugin_error_connection =>
+      'Connect a Chameleon in normal mode first';
+
+  @override
+  String plugin_error_method(Object method) {
+    return 'Unknown API method: $method';
+  }
+
+  @override
+  String get plugin_error_emulator_type => 'Unsupported emulator card type';
+
+  @override
+  String get plugin_error_no_hf_card => 'No HF card found';
+
+  @override
+  String get plugin_error_card_type => 'Unsupported card type';
+
+  @override
+  String get plugin_error_incompatible_card => 'Incompatible target card';
+
+  @override
+  String get plugin_error_write_method => 'No compatible write method found';
+
+  @override
+  String get plugin_error_no_classic_card => 'No MIFARE Classic card found';
+
+  @override
+  String get plugin_error_input_type => 'Unsupported input type';
+
+  @override
+  String get plugin_error_choices => 'choices must not be empty';
+
+  @override
+  String plugin_error_result(Object type) {
+    return 'Unsupported API result: $type';
+  }
+
+  @override
+  String get plugin_error_key_type => 'keyType must be 0x60 or 0x61';
+
+  @override
+  String get plugin_error_nonce_records =>
+      'Expected a six-byte header followed by nine-byte nonce records';
+
+  @override
+  String plugin_error_hex_field(Object key) {
+    return 'Invalid 64-bit hex field: $key';
+  }
+
+  @override
+  String plugin_error_integer_field(Object key) {
+    return '$key must be an exact nonnegative integer or 64-bit hex string';
+  }
+
+  @override
+  String get plugin_error_export_formats =>
+      'Supported export formats: json, bin';
+
+  @override
+  String get plugin_error_card_tag => 'Unknown card tag';
+
+  @override
+  String get plugin_error_dictionary_keys =>
+      'Dictionary keys must have a uniform length of 4, 6 or 16 bytes; keyLength counts hex characters';
+
+  @override
+  String get plugin_error_import_formats =>
+      'Supported import formats: json, pm3, flipperNfc, flipperRfid, mct';
+
+  @override
+  String get plugin_error_saved_name => 'Name must not be empty';
+
+  @override
+  String get plugin_error_saved_id => 'ID must not be empty';
+
+  @override
+  String get plugin_error_saved_color => 'Color must be #RRGGBB';
+
+  @override
+  String plugin_error_folder(Object id) {
+    return 'Unknown folder: $id';
+  }
+
+  @override
+  String get plugin_error_folder_ids => 'Duplicate folder IDs';
+
+  @override
+  String get plugin_error_folder_cycle =>
+      'Folder hierarchy must not contain cycles';
+
+  @override
+  String plugin_error_parent_folder(Object id) {
+    return 'Unknown parent folder: $id';
+  }
+
+  @override
+  String get plugin_error_bundle_folders =>
+      'Folder bundle contains unrelated folders';
+
+  @override
+  String get plugin_error_bundle_item =>
+      'Item references a folder outside the bundle';
+
+  @override
+  String plugin_error_language(Object language) {
+    return 'Unsupported language: $language';
+  }
+
+  @override
+  String get plugin_error_sidebar => 'Unsupported sidebar mode';
+
+  @override
+  String plugin_error_setting(Object setting) {
+    return 'Unknown GUI setting: $setting';
+  }
+
+  @override
+  String get continue_action => 'Continue';
+
+  @override
+  String get export => 'Export';
+
+  @override
+  String get edit => 'Edit';
+
+  @override
+  String get description => 'Description';
+
+  @override
+  String get color => 'Color';
+
+  @override
+  String get stop => 'Stop';
+
+  @override
+  String get plugin_load_failed =>
+      'Plugins could not be loaded. Changes are disabled to protect saved plugins.';
 }

@@ -17,12 +17,12 @@ android {
     ndkVersion = "28.2.13676358"
 
     compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_1_8
-        targetCompatibility = JavaVersion.VERSION_1_8
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
     }
 
     kotlinOptions {
-        jvmTarget = JavaVersion.VERSION_1_8
+        jvmTarget = JavaVersion.VERSION_17
     }
 
     defaultConfig {
@@ -68,7 +68,7 @@ flutter {
 }
 
 dependencies {
-    implementation "com.polidea.rxandroidble2:rxandroidble:1.17.2"
+    implementation "com.polidea.rxandroidble2:rxandroidble:1.19.1"
     implementation 'com.amap.api:3dmap:8.1.0'
     implementation 'com.amap.api:location:6.4.7'
 }

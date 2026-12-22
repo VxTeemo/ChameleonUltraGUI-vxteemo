@@ -6,6 +6,7 @@ import 'package:chameleonultragui/connector/serial_ble.dart';
 import 'package:chameleonultragui/connector/serial_emulator.dart';
 import 'package:chameleonultragui/connector/serial_macos.dart';
 import 'package:chameleonultragui/gui/page/tools.dart';
+import 'package:chameleonultragui/gui/page/plugins.dart';
 import 'package:chameleonultragui/helpers/font.dart';
 import 'package:chameleonultragui/helpers/general.dart';
 import 'package:flutter/material.dart';
@@ -268,11 +269,12 @@ class _MainPageState extends State<MainPage> {
       _SidebarEntry(4, Icons.system_update_alt, loc.write_card,
           requiresConnection: true),
       _SidebarEntry(5, Icons.handyman, loc.tools),
-      _SidebarEntry(6, Icons.settings, loc.settings),
+      _SidebarEntry(6, Icons.extension, loc.plugins),
+      _SidebarEntry(7, Icons.settings, loc.settings),
       if (!isDesktop)
-        _SidebarEntry(8, Icons.location_on, loc.geofence),
+        _SidebarEntry(9, Icons.location_on, loc.geofence),
       if (appState.devMode)
-        _SidebarEntry(7, Icons.bug_report, '🐞 ${loc.debug} 🐞'),
+        _SidebarEntry(8, Icons.bug_report, '🐞 ${loc.debug} 🐞'),
     ];
   }
 
@@ -303,8 +305,9 @@ class _MainPageState extends State<MainPage> {
         _pageIndex != 5 &&
         _pageIndex != 6 &&
         _pageIndex != 7 &&
-        _pageIndex != 8) {
-      // If not connected, and not on home, tools, settings or dev page, go to home page
+        _pageIndex != 8 &&
+        _pageIndex != 9) {
+      // Offline pages remain available without a device.
       _pageIndex = 0;
     }
 
@@ -341,12 +344,15 @@ class _MainPageState extends State<MainPage> {
         page = const ToolsPage();
         break;
       case 6:
-        page = const SettingsMainPage();
+        page = const PluginsPage();
         break;
       case 7:
-        page = const DebugPage();
+        page = const SettingsMainPage();
         break;
       case 8:
+        page = const DebugPage();
+        break;
+      case 9:
         page = const GeofencePage();
         break;
       default:

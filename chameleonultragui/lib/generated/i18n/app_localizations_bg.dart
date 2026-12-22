@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -1721,7 +1722,11 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String hf_sniff_nonce_exchange_value(
-      Object ar, Object index, Object nr, Object nt) {
+    Object ar,
+    Object index,
+    Object nr,
+    Object nt,
+  ) {
     return '[$index] nt=$nt  nr=$nr  ar=$ar';
   }
 
@@ -2025,8 +2030,756 @@ class AppLocalizationsBg extends AppLocalizations {
   String get field_generator => 'Field generator';
 
   @override
-  String get view_dump => 'View dump';
+  String get view_dump => 'Преглед на дъмпа';
 
   @override
   String get fw_download_source => 'Firmware source:';
+
+  @override
+  String get enable_vanity_sak => 'Активирай фиктивен SAK';
+
+  @override
+  String get enable_vanity_sak_tooltip =>
+      'Когато е активирано, SAK-ът, съхранен в block 0, се увеличава с 0x80, имитирайки истински карти, предимно тези със 7-байтов UID. По подразбиране е включено за карти със 7-байтов UID и изключено за 4-байтови, тъй като някои от тях връщат този байт непроменен.';
+
+  @override
+  String get ulc_write_lock_and_counter =>
+      'Записване на байтовете за заключване и брояча (необратимо)';
+
+  @override
+  String get long_press_threshold => 'Праг за дълго натискане (ms):';
+
+  @override
+  String get nfc_field_generator => 'Генератор на NFC поле';
+
+  @override
+  String battery_condition(Object condition) {
+    return 'Условие: $condition';
+  }
+
+  @override
+  String get battery_condition_critical => 'Критично';
+
+  @override
+  String get battery_condition_low => 'Ниско';
+
+  @override
+  String get battery_condition_fair => 'Приемливо';
+
+  @override
+  String get battery_condition_good => 'Добро';
+
+  @override
+  String get battery_condition_excellent => 'Отлично';
+
+  @override
+  String get battery_condition_unknown => 'Неизвестно';
+
+  @override
+  String get advanced => 'За напреднали';
+
+  @override
+  String get raw_hf => 'Директни HF команди';
+
+  @override
+  String get raw_device => 'Команди към устройството';
+
+  @override
+  String get raw_hf_description =>
+      'Размяна на сурови ISO 14443-A кадри с карта.';
+
+  @override
+  String get raw_device_description =>
+      'Изпращане на числови команди към фърмуера и преглед на състоянието и данните.';
+
+  @override
+  String get raw_ultra_required =>
+      'HF командите за четене изискват Chameleon Ultra.';
+
+  @override
+  String get raw_command => 'ID на команда';
+
+  @override
+  String get raw_payload => 'Полезен товар (hex)';
+
+  @override
+  String get raw_timeout => 'Време за изчакване (ms)';
+
+  @override
+  String get raw_crc_bytes =>
+      'Appending CRC requires non-empty, whole-byte data.';
+
+  @override
+  String get raw_bits => 'Битове (незадължително)';
+
+  @override
+  String get raw_bits_help => 'Авто';
+
+  @override
+  String get raw_send => 'Изпрати';
+
+  @override
+  String get raw_status => 'Статус';
+
+  @override
+  String get raw_activate_rf => 'Активирай RF поле';
+
+  @override
+  String get raw_wait_response => 'Изчакай отговор от карта';
+
+  @override
+  String get raw_append_crc => 'Добави CRC';
+
+  @override
+  String get raw_auto_select => 'Избери карта автоматично';
+
+  @override
+  String get raw_keep_rf => 'Дръж RF полето включено';
+
+  @override
+  String get raw_check_crc => 'Провери CRC отговора';
+
+  @override
+  String raw_invalid_number(Object lower, Object upper) {
+    return 'Въведи число от $lower до $upper.';
+  }
+
+  @override
+  String raw_invalid_hex(Object max) {
+    return 'Въведете цели hex байтове, до $max байта.';
+  }
+
+  @override
+  String get card_number => 'Номер на карта';
+
+  @override
+  String get t55xx_block_editor => 'Редактор на блокове T55xx';
+
+  @override
+  String get t55xx_block_editor_description =>
+      'Запис на необработени 32-битови блокове в T55xx тагове';
+
+  @override
+  String get t55xx_block_editor_unsupported =>
+      'Този фърмуер не поддържа запис на необработени блокове в T55xx. Обновете фърмуера и използвайте Chameleon Ultra.';
+
+  @override
+  String get t55xx_block_editor_checking =>
+      'Проверка на поддръжката на фърмуера…';
+
+  @override
+  String get t55xx_block_editor_page => 'Страница';
+
+  @override
+  String get t55xx_block_editor_data =>
+      'Данни на блока (8 шестнадесетични цифри)';
+
+  @override
+  String get t55xx_block_editor_use_password => 'Автентикация с парола';
+
+  @override
+  String get t55xx_block_editor_sent =>
+      'Командата за запис е изпълнена. Съдържанието на тага не е проверено.';
+
+  @override
+  String get lf_capture_source => 'Източник на прехващане';
+
+  @override
+  String get lf_capture_sniff => 'Прихващане на LF поле (за време)';
+
+  @override
+  String get lf_capture_adc => 'Четене на LF ADC (полето на четеца е включено)';
+
+  @override
+  String get lf_plot_start => 'Начална проба на графиката (от нула)';
+
+  @override
+  String get lf_plot_length => 'Проби за графиката';
+
+  @override
+  String lf_plot_range(Object end, Object start) {
+    return 'Диапазон на пробите: $start–$end (краят не се включва, 8 µs/проба)';
+  }
+
+  @override
+  String get lf_hex_length => 'Шестнадесетични проби за показване и копиране';
+
+  @override
+  String get lf_sample_range_invalid => 'Въведете валиден брой проби';
+
+  @override
+  String get lf_adc_firmware_unsupported =>
+      'Четенето на LF ADC не се поддържа от този фърмуер. Обновете го, за да го ползвате.';
+
+  @override
+  String get lf_adc_capture_in_progress => 'Четене на LF ADC проби…';
+
+  @override
+  String get lf_adc_binary => 'Двоични нива (1 при ADC ≥ 0xBF)';
+
+  @override
+  String get hf_tool_unsupported =>
+      'Този фърмуер не поддържа този HF инструмент. Обновете фърмуера на устройството.';
+
+  @override
+  String get hf_auth_trace => 'Трасиране на активна автентикация';
+
+  @override
+  String get hf_auth_description =>
+      'Автентикация с известен ключ за MIFARE Classic и преглед на обмена.';
+
+  @override
+  String get hf_auth_block => 'Блок (0–255)';
+
+  @override
+  String get hf_auth_key_type => 'Тип ключ';
+
+  @override
+  String get hf_auth_key => 'Ключ (6 байта, шестнадесетично)';
+
+  @override
+  String hf_auth_status(Object status) {
+    return 'Статус на автентикацията: 0x$status (0 = успех).';
+  }
+
+  @override
+  String get hf_auth_prompt =>
+      'Прехващане на обмена при автентикация с карта чрез известен ключ.';
+
+  @override
+  String get hf_auth_timeout_help =>
+      'От 1 до 30000 ms. Търсене на карта преди автентикацията.';
+
+  @override
+  String get live_value_blocks => 'Активни стойностни блокове';
+
+  @override
+  String get value_block_write => 'Запис на стойност';
+
+  @override
+  String get value_block_increment => 'Нарастване';
+
+  @override
+  String get value_block_decrement => 'Намаляване';
+
+  @override
+  String get value_block_done => 'Операцията с картата е завършена.';
+
+  @override
+  String get value_block_failed =>
+      'Записът в картата е неуспешен. Проверете ключа и условията за достъп.';
+
+  @override
+  String get value_block_unsupported =>
+      'Свързаният фърмуер не поддържа тази операция или възможностите му не могат да бъдат прочетени.';
+
+  @override
+  String get value_block_tool_description =>
+      'Възстановяване на ключове и управление на стойностни блокове директно на карта MIFARE Classic.';
+
+  @override
+  String get value_block_scan => 'Сканиране на карта';
+
+  @override
+  String get value_block_scan_classic =>
+      'Поставете карта MIFARE Classic върху четеца и я сканирайте.';
+
+  @override
+  String get value_block_layout => 'Структура на картата';
+
+  @override
+  String get value_block_refresh => 'Четене на блокове';
+
+  @override
+  String get value_block_select_source => 'Източник';
+
+  @override
+  String get value_block_select_destination => 'Местоназначение';
+
+  @override
+  String get value_block_copy => 'Копиране на стойността';
+
+  @override
+  String get value_block_manufacturer => 'Производител';
+
+  @override
+  String get value_block_locked => 'Нужен е ключ';
+
+  @override
+  String get value_block_unread => 'Не е прочетен';
+
+  @override
+  String get value_block_data => 'Данни';
+
+  @override
+  String get value_block_wrong_card =>
+      'Картата или устройството е сменено. Сканирайте оригиналната карта отново, преди да продължите.';
+
+  @override
+  String get value_block_no_access =>
+      'Тази операция изисква стойностен блок, поддържана команда във фърмуера и възстановени ключове с необходимия достъп.';
+
+  @override
+  String get value_block_done_unverified =>
+      'Операцията с картата е завършена. Обратното четене не беше налично; прочетете блоковете отново, за да проверите резултата.';
+
+  @override
+  String get value_block_copy_mode => 'Копиране между блоковете';
+
+  @override
+  String get value_block_select_block => 'Изберете блок';
+
+  @override
+  String get gen4_intro =>
+      'Само за карти Ultimate / GTU. Всички стойности са шестнадесетични.';
+
+  @override
+  String get gen4_current_password => 'Текуща парола за backdoor (4 байта)';
+
+  @override
+  String get gen4_new_password => 'Нова парола за backdoor (4 байта)';
+
+  @override
+  String get gen4_read => 'Четене на конфигурацията';
+
+  @override
+  String get gen4_protocol => 'Емулиран протокол';
+
+  @override
+  String get gen4_uid_length => 'Дължина на UID (байтове)';
+
+  @override
+  String get gen4_shadow => '\n';
+
+  @override
+  String get gen4_prewrite => 'Предварителен запис';
+
+  @override
+  String get gen4_restore => 'Възстановяване';
+
+  @override
+  String get gen4_high_speed => 'Изключено / висока скорост';
+
+  @override
+  String get gen4_split => 'Разделяне';
+
+  @override
+  String get gen4_shadow_warning =>
+      'Възстановяването може да е неуспешно при карти 06A0; „Разделяне“ не е тествано при по-стари карти.';
+
+  @override
+  String get gen4_password_help =>
+      'Запазете тази парола; не може да бъде възстановена.';
+
+  @override
+  String get gen4_ats_help =>
+      'До 16 байта, без CRC. Оставете празно, за да изключите.';
+
+  @override
+  String get gen4_sak_help => 'Избягвайте 04; 20 / 28 изискват ATS.';
+
+  @override
+  String get gen4_ul_mode => 'Вариант Ultralight / NTAG';
+
+  @override
+  String get gen4_max_block => 'Максимален достъпен блок (00–FF)';
+
+  @override
+  String get gen4_max_block_help => 'Последен блок: 3F за 1K, FF за 4K.';
+
+  @override
+  String get gen4_block0 => 'Директни записи в блок 0';
+
+  @override
+  String get gen4_factory_default => 'Фабрични настройки';
+
+  @override
+  String get gen4_apply => 'Прилагане на конфигурацията';
+
+  @override
+  String get gen4_confirm_write => 'Потвърждаване на записа';
+
+  @override
+  String get gen4_apply_warning =>
+      'Да се запишат ли тези настройки? Протоколът, дължината на UID, ATS и параметрите за селекция трябва да съответстват на паметта на картата. Неверни стойности могат да попречат на селекцията на картата. Дръжте картата на място, докато проверката приключи.';
+
+  @override
+  String get gen4_fuse_warning =>
+      'Това необратимо заключва тези настройки, включително паролата. Не можете да ги променяте отново. Запазете паролата, преди да продължите.';
+
+  @override
+  String get gen4_permanent_lock => 'Необратимо заключване на конфигурацията';
+
+  @override
+  String get gen4_verified => 'Записът е потвърден чрез обратно четене.';
+
+  @override
+  String get gen4_verify_failed =>
+      'Записът е завършен, но обратното четене се различава. Прочетете картата отново, преди да продължите.';
+
+  @override
+  String get gen4_written_read_failed =>
+      'Конфигурацията е записана. Обратното четене предстои; текущата парола е обновена.';
+
+  @override
+  String get gen4_uid_and_memory => 'UID и разширен достъп до паметта';
+
+  @override
+  String get gen4_uid_help =>
+      'Първо приложете промените в протокола и дължината на UID.';
+
+  @override
+  String get gen4_uid_warning =>
+      'Да се запише ли UID според последно прочетената конфигурация? Първо приложете промените в дължината на UID или протокола. Останалите байтове на производителя и на заключване се запазват. Многоблоковият запис може да завърши частично, ако картата бъде премахната.';
+
+  @override
+  String get gen4_uid_written =>
+      'UID е записан. Сканирайте картата отново, за да проверите идентичността ѝ.';
+
+  @override
+  String get gen4_write_uid => 'Запис на UID';
+
+  @override
+  String get gen4_block_address => 'Адрес на блока (1 шестнадесетичен байт)';
+
+  @override
+  String get gen4_block_data => 'Данни на блока (16 шестнадесетични байта)';
+
+  @override
+  String get gen4_read_block => 'Четене на блок';
+
+  @override
+  String get gen4_write_block => 'Запис на блок';
+
+  @override
+  String get gen4_block_warning =>
+      'Да се презапише ли този 16-байтов блок? Могат да бъдат засегнати данните на производителя, ключовете, битовете за достъп и байтовете за заключване. Промяната се прилага незабавно.';
+
+  @override
+  String gen4_hex_required(Object bytes) {
+    return 'Въведете $bytes байта шестнадесетично.';
+  }
+
+  @override
+  String get gen4_ultra_required =>
+      'Операциите на HF четеца изискват Chameleon Ultra.';
+
+  @override
+  String get gen4_memory_setting => 'Настройка, съхранявана в паметта';
+
+  @override
+  String get gen4_otp => 'OTP';
+
+  @override
+  String get gen4_ntag_password => 'Парола на NTAG (не парола за backdoor)';
+
+  @override
+  String get gen4_signature => 'Подпис за оригиналност';
+
+  @override
+  String get gen4_read_setting => 'Четене на настройка';
+
+  @override
+  String get gen4_write_setting => 'Запис на настройка';
+
+  @override
+  String gen4_memory_value_help(Object address, Object length) {
+    return '$length шестнадесетични байта, започвайки от блок $address.';
+  }
+
+  @override
+  String get gen4_pack_page => 'Страница PACK';
+
+  @override
+  String get gen4_pack_page_help => '13 за 06A0 / 6666; E6 за другите ревизии.';
+
+  @override
+  String get gen4_confirm_lock => 'Необратимо заключване';
+
+  @override
+  String get cancel_recovery_title => 'Да се отмени ли този процес?';
+
+  @override
+  String get cancel_recovery_message =>
+      'Вече възстановените ключове ще бъдат запазени. Изчисленията ще бъдат прекъснати. Команда към устройството, която вече се изпълнява, ще приключи, преди да спре.';
+
+  @override
+  String get continue_recovery => 'Продължаване';
+
+  @override
+  String get cancelling_recovery => 'Отмяна...';
+
+  @override
+  String get plugins => 'Plugins';
+
+  @override
+  String get plugin_import => 'Import plugin';
+
+  @override
+  String get plugin_create => 'Create plugin';
+
+  @override
+  String get plugin_edit => 'Edit plugin';
+
+  @override
+  String get plugin_import_warning =>
+      'Plugins execute Lua code and can read and change cards, saved data, device settings and emulator slots. Only import and run code you trust. Imported plugins do not run automatically.';
+
+  @override
+  String plugin_export_title(Object name) {
+    return 'Export $name';
+  }
+
+  @override
+  String get plugin_compress_export => 'Compress code and resources';
+
+  @override
+  String get plugin_empty => 'Create or import a Lua plugin to get started.';
+
+  @override
+  String plugin_delete_title(Object name) {
+    return 'Delete $name?';
+  }
+
+  @override
+  String get plugin_delete_message =>
+      'This deletes the plugin and its resources.';
+
+  @override
+  String get plugin_lua_code => 'Lua code';
+
+  @override
+  String get plugin_resources_label => 'Resources (JSON object of key: text)';
+
+  @override
+  String get plugin_default_greeting => 'Hello from Lua!';
+
+  @override
+  String get plugin_finished => 'Plugin finished.';
+
+  @override
+  String get plugin_stopping =>
+      'Stopping; waiting for the current device operation to settle...';
+
+  @override
+  String get plugin_running => 'Running plugin...';
+
+  @override
+  String plugin_dialog_title(Object kind, Object name) {
+    return '$name - $kind';
+  }
+
+  @override
+  String plugin_snackbar_text(Object message, Object name) {
+    return '$name: $message';
+  }
+
+  @override
+  String get plugin_dialog_info => 'Info';
+
+  @override
+  String get plugin_dialog_warning => 'Warning';
+
+  @override
+  String get plugin_dialog_error => 'Error';
+
+  @override
+  String get plugin_dialog_input => 'Input';
+
+  @override
+  String get plugin_default_card_name => 'Plugin read';
+
+  @override
+  String get plugin_default_dictionary_name => 'Plugin keys';
+
+  @override
+  String get plugin_imported_dictionary_name => 'Imported dictionary';
+
+  @override
+  String get plugin_error_name => 'Plugin name must contain 1-200 characters';
+
+  @override
+  String get plugin_error_color => 'Invalid plugin color';
+
+  @override
+  String get plugin_error_data_size => 'Plugin data exceeds 8 MiB';
+
+  @override
+  String get plugin_error_file_size => 'Plugin file is too large';
+
+  @override
+  String get plugin_error_format => 'Unsupported plugin format or version';
+
+  @override
+  String get plugin_error_expanded_size => 'Expanded plugin exceeds 8 MiB';
+
+  @override
+  String get plugin_error_encoding => 'Unsupported plugin encoding';
+
+  @override
+  String get plugin_error_save => 'Could not save plugins';
+
+  @override
+  String get plugin_stopped => 'Plugin stopped';
+
+  @override
+  String get plugin_error_bytes => 'Bytes must be 0-255';
+
+  @override
+  String get plugin_error_codec => 'Unknown codec';
+
+  @override
+  String plugin_error_isolate(Object detail) {
+    return 'Lua isolate failed: $detail';
+  }
+
+  @override
+  String get plugin_error_resource_key => 'Resource key must be text';
+
+  @override
+  String plugin_error_resource(Object key) {
+    return 'Unknown resource: $key';
+  }
+
+  @override
+  String get plugin_error_hf_slot => 'slots.read requires an HF card type';
+
+  @override
+  String get plugin_error_connection =>
+      'Connect a Chameleon in normal mode first';
+
+  @override
+  String plugin_error_method(Object method) {
+    return 'Unknown API method: $method';
+  }
+
+  @override
+  String get plugin_error_emulator_type => 'Unsupported emulator card type';
+
+  @override
+  String get plugin_error_no_hf_card => 'No HF card found';
+
+  @override
+  String get plugin_error_card_type => 'Unsupported card type';
+
+  @override
+  String get plugin_error_incompatible_card => 'Incompatible target card';
+
+  @override
+  String get plugin_error_write_method => 'No compatible write method found';
+
+  @override
+  String get plugin_error_no_classic_card => 'No MIFARE Classic card found';
+
+  @override
+  String get plugin_error_input_type => 'Unsupported input type';
+
+  @override
+  String get plugin_error_choices => 'choices must not be empty';
+
+  @override
+  String plugin_error_result(Object type) {
+    return 'Unsupported API result: $type';
+  }
+
+  @override
+  String get plugin_error_key_type => 'keyType must be 0x60 or 0x61';
+
+  @override
+  String get plugin_error_nonce_records =>
+      'Expected a six-byte header followed by nine-byte nonce records';
+
+  @override
+  String plugin_error_hex_field(Object key) {
+    return 'Invalid 64-bit hex field: $key';
+  }
+
+  @override
+  String plugin_error_integer_field(Object key) {
+    return '$key must be an exact nonnegative integer or 64-bit hex string';
+  }
+
+  @override
+  String get plugin_error_export_formats =>
+      'Supported export formats: json, bin';
+
+  @override
+  String get plugin_error_card_tag => 'Unknown card tag';
+
+  @override
+  String get plugin_error_dictionary_keys =>
+      'Dictionary keys must have a uniform length of 4, 6 or 16 bytes; keyLength counts hex characters';
+
+  @override
+  String get plugin_error_import_formats =>
+      'Supported import formats: json, pm3, flipperNfc, flipperRfid, mct';
+
+  @override
+  String get plugin_error_saved_name => 'Name must not be empty';
+
+  @override
+  String get plugin_error_saved_id => 'ID must not be empty';
+
+  @override
+  String get plugin_error_saved_color => 'Color must be #RRGGBB';
+
+  @override
+  String plugin_error_folder(Object id) {
+    return 'Unknown folder: $id';
+  }
+
+  @override
+  String get plugin_error_folder_ids => 'Duplicate folder IDs';
+
+  @override
+  String get plugin_error_folder_cycle =>
+      'Folder hierarchy must not contain cycles';
+
+  @override
+  String plugin_error_parent_folder(Object id) {
+    return 'Unknown parent folder: $id';
+  }
+
+  @override
+  String get plugin_error_bundle_folders =>
+      'Folder bundle contains unrelated folders';
+
+  @override
+  String get plugin_error_bundle_item =>
+      'Item references a folder outside the bundle';
+
+  @override
+  String plugin_error_language(Object language) {
+    return 'Unsupported language: $language';
+  }
+
+  @override
+  String get plugin_error_sidebar => 'Unsupported sidebar mode';
+
+  @override
+  String plugin_error_setting(Object setting) {
+    return 'Unknown GUI setting: $setting';
+  }
+
+  @override
+  String get continue_action => 'Continue';
+
+  @override
+  String get export => 'Export';
+
+  @override
+  String get edit => 'Edit';
+
+  @override
+  String get description => 'Description';
+
+  @override
+  String get color => 'Color';
+
+  @override
+  String get stop => 'Stop';
+
+  @override
+  String get plugin_load_failed =>
+      'Plugins could not be loaded. Changes are disabled to protect saved plugins.';
 }

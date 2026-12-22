@@ -129,6 +129,36 @@ Future<Uint8List> fetchFirmwareFromReleases(ChameleonDevice device) async {
   return content;
 }
 
+String _dfuAppName(ChameleonDevice device) =>
+    "${(device == ChameleonDevice.ultra) ? "ultra" : "lite"}-dfu-app";
+
+/// Returns the newest non-expired DFU artifact built from upstream main.
+///
+/// The artifacts API lists by artifact ID, which does not follow build order,
+/// so the first match can be an older build. Workflow run IDs do follow it,
+/// and unlike created_at they do not change when an old run is re-run.
+Map<String, dynamic>? selectLatestFirmwareArtifact(
+    List<dynamic> artifacts, ChameleonDevice device) {
+  Map<String, dynamic>? latest;
+
+  for (var artifact in artifacts) {
+    final run = artifact["workflow_run"];
+    if (artifact["name"] != _dfuAppName(device) ||
+        artifact["expired"] == true ||
+        run == null ||
+        run["head_branch"] != "main" ||
+        run["head_repository_id"] != 581338100) {
+      continue;
+    }
+
+    if (latest == null || run["id"] > latest["workflow_run"]["id"]) {
+      latest = artifact;
+    }
+  }
+
+  return latest;
+}
+
 Future<Uint8List> fetchFirmwareFromActions(ChameleonDevice device) async {
   // Same direct asset URL as the releases path (no API rate limits).
   return fetchFirmwareFromReleases(device);

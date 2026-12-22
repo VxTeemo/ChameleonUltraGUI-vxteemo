@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -1375,70 +1376,70 @@ class AppLocalizationsDe extends AppLocalizations {
   String get symmetric => 'Symmetrisch';
 
   @override
-  String get lf_sniffing => 'LF sniffing';
+  String get lf_sniffing => 'Niederfrequenz sniffing';
 
   @override
   String get lf_sniffing_description =>
-      'Capture and analyze raw LF field samples';
+      'Erfassung und Analyse von niederfrequenten Rohfelddaten';
 
   @override
   String get lf_sniff_firmware_unsupported =>
-      'This firmware does not advertise LF sniffing support. Update the device firmware to enable this tool.';
+      'Diese Firmware signalisiert keine Unterstützung für das Sniffen im Niederfrequenzbereich. Aktualisieren Sie die Geräte Firmware, um dieses Tool nutzen zu können.';
 
   @override
-  String get lf_sniff_timeout => 'Capture timeout (ms)';
+  String get lf_sniff_timeout => 'Erfassungs Timeout (ms)';
 
   @override
-  String get lf_sniff_timeout_help => '1 to 10000 ms, sampled at 125 kHz';
+  String get lf_sniff_timeout_help => '1 bis 10.000 ms, abgetastet mit 125 kHz';
 
   @override
-  String get lf_sniff_capture => 'Capture';
+  String get lf_sniff_capture => 'Erfassen';
 
   @override
   String get lf_sniff_capture_prompt =>
-      'Run a capture to inspect LF field samples, waveform, and decode heuristics.';
+      'Führen Sie eine Aufzeichnung durch, um Niederfrequenz Feldabtastwerte, die Wellenform und die Dekodierungsheuristiken zu untersuchen.';
 
   @override
   String lf_sniff_capture_in_progress(Object timeout) {
-    return 'Capturing LF field for $timeout ms...';
+    return 'Erfassung des Niederfrequenzfelds für $timeout ms...';
   }
 
   @override
   String lf_sniff_capture_done(Object count) {
-    return 'Captured $count samples.';
+    return '$count Probe(n) erfasst.';
   }
 
   @override
-  String get lf_sniff_no_samples => 'No LF samples captured.';
+  String get lf_sniff_no_samples => 'Keine Niederfrequenzproben erfasst.';
 
   @override
-  String get lf_sniff_summary => 'Summary';
+  String get lf_sniff_summary => 'Zusammenfassung';
 
   @override
-  String get lf_sniff_waveform => 'Waveform';
+  String get lf_sniff_waveform => 'Wellenform';
 
   @override
   String get lf_sniff_zoom => 'Zoom';
 
   @override
-  String get lf_sniff_expand_waveform => 'Expand';
+  String get lf_sniff_expand_waveform => 'Erweitern';
 
   @override
-  String get lf_sniff_decode => 'Decode';
+  String get lf_sniff_decode => 'Dekodieren';
 
   @override
   String get lf_sniff_hex => 'Hex';
 
   @override
-  String get lf_sniff_samples => 'Samples';
+  String get lf_sniff_samples => 'Proben';
 
   @override
   String lf_sniff_samples_value(Object value) {
-    return '$value samples';
+    return '$value Proben';
   }
 
   @override
-  String get lf_sniff_range => 'Range';
+  String get lf_sniff_range => 'Bereich';
 
   @override
   String lf_sniff_duration_value(Object duration) {
@@ -1447,28 +1448,28 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String lf_sniff_mean_value(Object value) {
-    return 'Mean: $value';
+    return 'Mittelwert: $value';
   }
 
   @override
-  String get lf_sniff_gaps => 'Gaps';
+  String get lf_sniff_gaps => 'Lücken';
 
   @override
   String lf_sniff_gap_threshold_value(Object value) {
-    return 'Threshold: $value';
+    return 'Schwellenwert: $value';
   }
 
   @override
-  String get lf_sniff_modulation => 'Modulation analysis';
+  String get lf_sniff_modulation => 'Modulationsanalyse';
 
   @override
-  String get lf_sniff_modulation_type => 'Type';
+  String get lf_sniff_modulation_type => 'Typ';
 
   @override
-  String get lf_sniff_dynamic_range => 'Dynamic range';
+  String get lf_sniff_dynamic_range => 'Dynamikbereich';
 
   @override
-  String get lf_sniff_nearest_clock => 'Nearest clock';
+  String get lf_sniff_nearest_clock => 'Nächstgelegene Taktung';
 
   @override
   String lf_sniff_clock_value(Object divisor) {
@@ -1476,26 +1477,26 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get lf_sniff_half_period => 'Half-period';
+  String get lf_sniff_half_period => 'Halbperiode';
 
   @override
   String lf_sniff_period_value(Object microseconds, Object samples) {
-    return '$samples samples ($microseconds us)';
+    return '$samples Proben ($microseconds µs)';
   }
 
   @override
-  String get lf_sniff_full_period => 'Full period';
+  String get lf_sniff_full_period => 'Vollperiode';
 
   @override
   String lf_sniff_microseconds(Object value) {
-    return '$value us';
+    return '$value µs';
   }
 
   @override
-  String get lf_sniff_modulation_none => 'None';
+  String get lf_sniff_modulation_none => 'Keine';
 
   @override
-  String get lf_sniff_modulation_insufficient => 'Insufficient transitions';
+  String get lf_sniff_modulation_insufficient => 'Unzureichende Übergänge';
 
   @override
   String get lf_sniff_modulation_manchester => 'Manchester';
@@ -1507,99 +1508,100 @@ class AppLocalizationsDe extends AppLocalizations {
   String get lf_sniff_modulation_biphase => 'Biphase';
 
   @override
-  String get lf_sniff_modulation_fsk_mixed => 'FSK or mixed';
+  String get lf_sniff_modulation_fsk_mixed => 'FSK oder gemischt';
 
   @override
   String get lf_sniff_waveform_help =>
-      'The plot shows raw ADC values over time. Shaded regions are samples below the detected gap threshold.';
+      'Das Plot zeigt im Laufe der Zeit rohe ADC Werte an. Schattierte Regionen liegen unter dem festgestellten Spaltwert.';
 
   @override
-  String get lf_sniff_copy_hex => 'Copy hex';
+  String get lf_sniff_copy_hex => 'Hex kopieren';
 
   @override
-  String get lf_sniff_hex_copied => 'Hex preview copied to clipboard';
+  String get lf_sniff_hex_copied => 'Hex Vorschau in Zwischenablage kopiert';
 
   @override
-  String get lf_sniff_clock_divisor => 'Manchester clock divisor';
+  String get lf_sniff_clock_divisor => 'Manchester Uhr Divisor';
 
   @override
   String get lf_sniff_clock_help =>
-      'Supported: 8, 16, 32, 40, 50, 64, 100, 128';
+      'Unterstützt: 8, 16, 32, 40, 50, 64, 100, 128';
 
   @override
-  String get lf_sniff_invert => 'Invert logic';
+  String get lf_sniff_invert => 'Logik umkehren';
 
   @override
-  String get lf_sniff_refresh_decode => 'Refresh decode';
+  String get lf_sniff_refresh_decode => 'Dekodierung aktualisieren';
 
   @override
-  String get lf_sniff_copy_bits => 'Copy bits';
+  String get lf_sniff_copy_bits => 'Bits kopieren';
 
   @override
-  String get lf_sniff_bits_copied => 'Decoded bitstream copied to clipboard';
+  String get lf_sniff_bits_copied =>
+      'Dekodierter Bitstream in Zwischenablage kopiert';
 
   @override
   String get lf_sniff_invalid_clock =>
-      'Use one of the supported clock divisors';
+      'Verwende einen der unterstützten Uhr Divisoren';
 
   @override
   String get lf_sniff_no_decode =>
-      'No bits decoded. Try a different clock divisor or invert setting.';
+      'Keine Bits decodiert. Versuchen Sie einen anderen Uhr Divisor oder umgekehrt.';
 
   @override
   String get lf_sniff_bits => 'Bits';
 
   @override
-  String get lf_sniff_threshold => 'Threshold';
+  String get lf_sniff_threshold => 'Schwellenwert';
 
   @override
-  String get lf_sniff_hex_preview => 'Hex preview';
+  String get lf_sniff_hex_preview => 'Hex Vorschau';
 
   @override
   String get lf_sniff_bitstream => 'Bitstream';
 
   @override
   String lf_sniff_hex_help(Object shown, Object total) {
-    return 'Showing the first $shown bytes out of $total. Export the capture to keep the full sample buffer.';
+    return 'Zeige die ersten $shown Bytes aus $total. Exportiere die Aufnahme um den vollständigen Probepuffer zu behalten.';
   }
 
   @override
-  String get lf_sniff_hex_color_title => 'Byte colors';
+  String get lf_sniff_hex_color_title => 'Byte Farben';
 
   @override
   String lf_sniff_hex_color_scale(Object mean, Object peak, Object threshold) {
-    return 'Threshold $threshold, mean $mean, peak $peak';
+    return 'Schwellenwert- $threshold, bedeutet $mean, $peak';
   }
 
   @override
-  String get lf_sniff_hex_color_gap => 'Gap';
+  String get lf_sniff_hex_color_gap => 'Lücke';
 
   @override
   String get lf_sniff_hex_color_warmup => 'Startup low';
 
   @override
-  String get lf_sniff_hex_color_low => 'Below mean';
+  String get lf_sniff_hex_color_low => 'Unter Mittelwert';
 
   @override
-  String get lf_sniff_hex_color_carrier => 'Carrier';
+  String get lf_sniff_hex_color_carrier => 'Anbieter';
 
   @override
-  String get lf_sniff_hex_color_peak => 'Peak';
+  String get lf_sniff_hex_color_peak => 'Spitzenwert';
 
   @override
   String get lf_sniff_hex_glyph_title => 'Level glyphs';
 
   @override
-  String get lf_sniff_hex_glyph_gap => 'very low';
+  String get lf_sniff_hex_glyph_gap => 'Sehr niedrig';
 
   @override
   String get lf_sniff_hex_glyph_ringing => 'ringing';
 
   @override
-  String get lf_sniff_hex_glyph_low => 'low';
+  String get lf_sniff_hex_glyph_low => 'niedrig';
 
   @override
-  String get lf_sniff_hex_glyph_mid => 'mid';
+  String get lf_sniff_hex_glyph_mid => 'mittel';
 
   @override
   String get lf_sniff_hex_glyph_carrier => 'carrier';
@@ -1696,7 +1698,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get hf_sniff_atc => 'ATC';
 
   @override
-  String get hf_sniff_amount => 'Amount';
+  String get hf_sniff_amount => 'Anzahl';
 
   @override
   String get hf_sniff_auth_type => 'Auth type';
@@ -1724,7 +1726,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String hf_sniff_nonce_exchange_value(
-      Object ar, Object index, Object nr, Object nt) {
+    Object ar,
+    Object index,
+    Object nr,
+    Object nt,
+  ) {
     return '[$index] nt=$nt  nr=$nr  ar=$ar';
   }
 
@@ -2029,6 +2035,751 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get fw_download_source => 'Firmware source:';
+
+  @override
+  String get enable_vanity_sak => 'Enable Vanity SAK';
+
+  @override
+  String get enable_vanity_sak_tooltip =>
+      'When enabled, SAK stored in block 0 is increased by 0x80, mimicking genuine cards, primarily 7-byte UID ones.\nDefault on for 7-byte UID cards, off for 4, since some of them replay this byte as is.';
+
+  @override
+  String get ulc_write_lock_and_counter =>
+      'Write lock bytes and counter (irreversible)';
+
+  @override
+  String get long_press_threshold => 'Long press threshold (ms):';
+
+  @override
+  String get nfc_field_generator => 'NFC field generator';
+
+  @override
+  String battery_condition(Object condition) {
+    return 'Condition: $condition';
+  }
+
+  @override
+  String get battery_condition_critical => 'Critical';
+
+  @override
+  String get battery_condition_low => 'Low';
+
+  @override
+  String get battery_condition_fair => 'Fair';
+
+  @override
+  String get battery_condition_good => 'Good';
+
+  @override
+  String get battery_condition_excellent => 'Excellent';
+
+  @override
+  String get battery_condition_unknown => 'Unknown';
+
+  @override
+  String get advanced => 'Advanced';
+
+  @override
+  String get raw_hf => 'Raw HF commands';
+
+  @override
+  String get raw_device => 'Device commands';
+
+  @override
+  String get raw_hf_description =>
+      'Exchange raw ISO 14443-A frames with a card.';
+
+  @override
+  String get raw_device_description =>
+      'Send numeric firmware commands and inspect status and data.';
+
+  @override
+  String get raw_ultra_required =>
+      'HF reader commands require a Chameleon Ultra.';
+
+  @override
+  String get raw_command => 'Command ID';
+
+  @override
+  String get raw_payload => 'Payload (hex)';
+
+  @override
+  String get raw_timeout => 'Timeout (ms)';
+
+  @override
+  String get raw_crc_bytes =>
+      'Appending CRC requires non-empty, whole-byte data.';
+
+  @override
+  String get raw_bits => 'Bits (optional)';
+
+  @override
+  String get raw_bits_help => 'Auto';
+
+  @override
+  String get raw_send => 'Send';
+
+  @override
+  String get raw_status => 'Status';
+
+  @override
+  String get raw_activate_rf => 'Activate RF field';
+
+  @override
+  String get raw_wait_response => 'Wait for card response';
+
+  @override
+  String get raw_append_crc => 'Append CRC';
+
+  @override
+  String get raw_auto_select => 'Select card automatically';
+
+  @override
+  String get raw_keep_rf => 'Keep RF field on';
+
+  @override
+  String get raw_check_crc => 'Check response CRC';
+
+  @override
+  String raw_invalid_number(Object lower, Object upper) {
+    return 'Enter a number from $lower to $upper.';
+  }
+
+  @override
+  String raw_invalid_hex(Object max) {
+    return 'Enter complete hex bytes, up to $max bytes.';
+  }
+
+  @override
+  String get card_number => 'Card number';
+
+  @override
+  String get t55xx_block_editor => 'T55xx block editor';
+
+  @override
+  String get t55xx_block_editor_description =>
+      'Write raw 32-bit blocks to T55xx tags';
+
+  @override
+  String get t55xx_block_editor_unsupported =>
+      'This firmware does not support raw T55xx writes. Update your firmware and use a Chameleon Ultra.';
+
+  @override
+  String get t55xx_block_editor_checking => 'Checking firmware support…';
+
+  @override
+  String get t55xx_block_editor_page => 'Page';
+
+  @override
+  String get t55xx_block_editor_data => 'Block data (8 hex digits)';
+
+  @override
+  String get t55xx_block_editor_use_password => 'Authenticate with password';
+
+  @override
+  String get t55xx_block_editor_sent =>
+      'Write command completed. Tag contents have not been verified.';
+
+  @override
+  String get lf_capture_source => 'Capture source';
+
+  @override
+  String get lf_capture_sniff => 'LF field sniff (timed)';
+
+  @override
+  String get lf_capture_adc => 'LF ADC read (reader field on)';
+
+  @override
+  String get lf_plot_start => 'Plot start sample (zero-based)';
+
+  @override
+  String get lf_plot_length => 'Samples to plot';
+
+  @override
+  String lf_plot_range(Object end, Object start) {
+    return 'Sample range: $start–$end (end exclusive, 8 µs/sample)';
+  }
+
+  @override
+  String get lf_hex_length => 'Hex samples to display and copy';
+
+  @override
+  String get lf_sample_range_invalid => 'Enter a valid sample count';
+
+  @override
+  String get lf_adc_firmware_unsupported =>
+      'LF ADC read is not supported by this firmware. Update the firmware to use it.';
+
+  @override
+  String get lf_adc_capture_in_progress => 'Reading LF ADC samples…';
+
+  @override
+  String get lf_adc_binary => 'Binary levels (1 at ADC ≥ 0xBF)';
+
+  @override
+  String get hf_tool_unsupported =>
+      'This firmware does not support this HF tool. Update the device firmware.';
+
+  @override
+  String get hf_auth_trace => 'Active authentication trace';
+
+  @override
+  String get hf_auth_description =>
+      'Authenticate with a known MIFARE Classic key and inspect the exchange.';
+
+  @override
+  String get hf_auth_block => 'Block (0–255)';
+
+  @override
+  String get hf_auth_key_type => 'Key type';
+
+  @override
+  String get hf_auth_key => 'Key (6 bytes, hex)';
+
+  @override
+  String hf_auth_status(Object status) {
+    return 'Authentication status: 0x$status (0 = success).';
+  }
+
+  @override
+  String get hf_auth_prompt =>
+      'Capture an authentication exchange with a card using a known key.';
+
+  @override
+  String get hf_auth_timeout_help =>
+      '1 to 30000 ms. Poll for a card before authenticating.';
+
+  @override
+  String get live_value_blocks => 'Live value blocks';
+
+  @override
+  String get value_block_write => 'Write value';
+
+  @override
+  String get value_block_increment => 'Increment';
+
+  @override
+  String get value_block_decrement => 'Decrement';
+
+  @override
+  String get value_block_done => 'Card operation completed.';
+
+  @override
+  String get value_block_failed =>
+      'Card write failed. Check the key and access conditions.';
+
+  @override
+  String get value_block_unsupported =>
+      'The connected firmware does not support this operation, or capabilities could not be read.';
+
+  @override
+  String get value_block_tool_description =>
+      'Recover keys and manage value blocks directly on a MIFARE Classic card.';
+
+  @override
+  String get value_block_scan => 'Scan card';
+
+  @override
+  String get value_block_scan_classic =>
+      'Place a MIFARE Classic card on the reader and scan it.';
+
+  @override
+  String get value_block_layout => 'Card layout';
+
+  @override
+  String get value_block_refresh => 'Read blocks';
+
+  @override
+  String get value_block_select_source => 'Source';
+
+  @override
+  String get value_block_select_destination => 'Destination';
+
+  @override
+  String get value_block_copy => 'Copy value';
+
+  @override
+  String get value_block_manufacturer => 'Manufacturer';
+
+  @override
+  String get value_block_locked => 'Key needed';
+
+  @override
+  String get value_block_unread => 'Not read';
+
+  @override
+  String get value_block_data => 'Data';
+
+  @override
+  String get value_block_wrong_card =>
+      'Card or device changed. Scan the original card again before continuing.';
+
+  @override
+  String get value_block_no_access =>
+      'This operation needs a value block, a supported firmware command, and recovered keys with the required access.';
+
+  @override
+  String get value_block_done_unverified =>
+      'Card operation completed. Readback was unavailable; read the blocks again to verify the result.';
+
+  @override
+  String get value_block_copy_mode => 'Copy between blocks';
+
+  @override
+  String get value_block_select_block => 'Select a block';
+
+  @override
+  String get gen4_intro =>
+      'Ultimate / GTU cards only. All values are hexadecimal.';
+
+  @override
+  String get gen4_current_password => 'Current backdoor password (4 bytes)';
+
+  @override
+  String get gen4_new_password => 'New backdoor password (4 bytes)';
+
+  @override
+  String get gen4_read => 'Read configuration';
+
+  @override
+  String get gen4_protocol => 'Emulated protocol';
+
+  @override
+  String get gen4_uid_length => 'UID length (bytes)';
+
+  @override
+  String get gen4_shadow => 'Shadow mode';
+
+  @override
+  String get gen4_prewrite => 'Pre-write';
+
+  @override
+  String get gen4_restore => 'Restore';
+
+  @override
+  String get gen4_high_speed => 'Disabled / high speed';
+
+  @override
+  String get gen4_split => 'Split';
+
+  @override
+  String get gen4_shadow_warning =>
+      'Restore may fail on 06A0 cards; Split is untested on older cards.';
+
+  @override
+  String get gen4_password_help =>
+      'Save this password; it cannot be recovered.';
+
+  @override
+  String get gen4_ats_help => 'Up to 16 bytes, no CRC. Leave empty to disable.';
+
+  @override
+  String get gen4_sak_help => 'Avoid 04; 20 / 28 require ATS.';
+
+  @override
+  String get gen4_ul_mode => 'Ultralight / NTAG variant';
+
+  @override
+  String get gen4_max_block => 'Maximum accessible block (00–FF)';
+
+  @override
+  String get gen4_max_block_help => 'Last block: 3F for 1K, FF for 4K.';
+
+  @override
+  String get gen4_block0 => 'Direct writes to block 0';
+
+  @override
+  String get gen4_factory_default => 'Factory default';
+
+  @override
+  String get gen4_apply => 'Apply configuration';
+
+  @override
+  String get gen4_confirm_write => 'Confirm write';
+
+  @override
+  String get gen4_apply_warning =>
+      'Write these settings? Protocol, UID length, ATS and selection parameters must agree with card memory. Incorrect values can prevent card selection. Keep this card in place until verification finishes.';
+
+  @override
+  String get gen4_fuse_warning =>
+      'This permanently locks these settings, including the password. You cannot change them again. Save the password before continuing.';
+
+  @override
+  String get gen4_permanent_lock => 'Permanently lock configuration';
+
+  @override
+  String get gen4_verified => 'Write verified by readback.';
+
+  @override
+  String get gen4_verify_failed =>
+      'Write completed, but readback differs. Read the card again before continuing.';
+
+  @override
+  String get gen4_written_read_failed =>
+      'Configuration written. Readback pending; the current password has been updated.';
+
+  @override
+  String get gen4_uid_and_memory => 'UID and advanced memory access';
+
+  @override
+  String get gen4_uid_help => 'Apply protocol and UID length changes first.';
+
+  @override
+  String get gen4_uid_warning =>
+      'Write the UID using the configuration last read? Apply UID length or protocol changes first. Other manufacturer and lock bytes are preserved. A multi-block write can partially complete if the card is removed.';
+
+  @override
+  String get gen4_uid_written =>
+      'UID written. Scan the card again to verify its identity.';
+
+  @override
+  String get gen4_write_uid => 'Write UID';
+
+  @override
+  String get gen4_block_address => 'Block address (1 hex byte)';
+
+  @override
+  String get gen4_block_data => 'Block data (16 hex bytes)';
+
+  @override
+  String get gen4_read_block => 'Read block';
+
+  @override
+  String get gen4_write_block => 'Write block';
+
+  @override
+  String get gen4_block_warning =>
+      'Overwrite this 16-byte block? Manufacturer data, keys, access bits and lock bytes may be affected. This applies immediately.';
+
+  @override
+  String gen4_hex_required(Object bytes) {
+    return 'Enter $bytes bytes of hexadecimal.';
+  }
+
+  @override
+  String get gen4_ultra_required =>
+      'HF reader operations require a Chameleon Ultra.';
+
+  @override
+  String get gen4_memory_setting => 'Memory-backed setting';
+
+  @override
+  String get gen4_otp => 'OTP';
+
+  @override
+  String get gen4_ntag_password => 'NTAG password (not backdoor password)';
+
+  @override
+  String get gen4_signature => 'Originality signature';
+
+  @override
+  String get gen4_read_setting => 'Read setting';
+
+  @override
+  String get gen4_write_setting => 'Write setting';
+
+  @override
+  String gen4_memory_value_help(Object address, Object length) {
+    return '$length hex bytes, starting at block $address.';
+  }
+
+  @override
+  String get gen4_pack_page => 'PACK page';
+
+  @override
+  String get gen4_pack_page_help =>
+      '13 for 06A0 / 6666; E6 for other revisions.';
+
+  @override
+  String get gen4_confirm_lock => 'Lock permanently';
+
+  @override
+  String get cancel_recovery_title => 'Cancel this process?';
+
+  @override
+  String get cancel_recovery_message =>
+      'Keys already recovered will be kept. Calculations will be interrupted. Any device command already in progress will finish before stopping.';
+
+  @override
+  String get continue_recovery => 'Keep running';
+
+  @override
+  String get cancelling_recovery => 'Cancelling…';
+
+  @override
+  String get plugins => 'Plugins';
+
+  @override
+  String get plugin_import => 'Import plugin';
+
+  @override
+  String get plugin_create => 'Create plugin';
+
+  @override
+  String get plugin_edit => 'Edit plugin';
+
+  @override
+  String get plugin_import_warning =>
+      'Plugins execute Lua code and can read and change cards, saved data, device settings and emulator slots. Only import and run code you trust. Imported plugins do not run automatically.';
+
+  @override
+  String plugin_export_title(Object name) {
+    return 'Export $name';
+  }
+
+  @override
+  String get plugin_compress_export => 'Compress code and resources';
+
+  @override
+  String get plugin_empty => 'Create or import a Lua plugin to get started.';
+
+  @override
+  String plugin_delete_title(Object name) {
+    return 'Delete $name?';
+  }
+
+  @override
+  String get plugin_delete_message =>
+      'This deletes the plugin and its resources.';
+
+  @override
+  String get plugin_lua_code => 'Lua code';
+
+  @override
+  String get plugin_resources_label => 'Resources (JSON object of key: text)';
+
+  @override
+  String get plugin_default_greeting => 'Hello from Lua!';
+
+  @override
+  String get plugin_finished => 'Plugin finished.';
+
+  @override
+  String get plugin_stopping =>
+      'Stopping; waiting for the current device operation to settle...';
+
+  @override
+  String get plugin_running => 'Running plugin...';
+
+  @override
+  String plugin_dialog_title(Object kind, Object name) {
+    return '$name - $kind';
+  }
+
+  @override
+  String plugin_snackbar_text(Object message, Object name) {
+    return '$name: $message';
+  }
+
+  @override
+  String get plugin_dialog_info => 'Info';
+
+  @override
+  String get plugin_dialog_warning => 'Warning';
+
+  @override
+  String get plugin_dialog_error => 'Error';
+
+  @override
+  String get plugin_dialog_input => 'Input';
+
+  @override
+  String get plugin_default_card_name => 'Plugin read';
+
+  @override
+  String get plugin_default_dictionary_name => 'Plugin keys';
+
+  @override
+  String get plugin_imported_dictionary_name => 'Imported dictionary';
+
+  @override
+  String get plugin_error_name => 'Plugin name must contain 1-200 characters';
+
+  @override
+  String get plugin_error_color => 'Invalid plugin color';
+
+  @override
+  String get plugin_error_data_size => 'Plugin data exceeds 8 MiB';
+
+  @override
+  String get plugin_error_file_size => 'Plugin file is too large';
+
+  @override
+  String get plugin_error_format => 'Unsupported plugin format or version';
+
+  @override
+  String get plugin_error_expanded_size => 'Expanded plugin exceeds 8 MiB';
+
+  @override
+  String get plugin_error_encoding => 'Unsupported plugin encoding';
+
+  @override
+  String get plugin_error_save => 'Could not save plugins';
+
+  @override
+  String get plugin_stopped => 'Plugin stopped';
+
+  @override
+  String get plugin_error_bytes => 'Bytes must be 0-255';
+
+  @override
+  String get plugin_error_codec => 'Unknown codec';
+
+  @override
+  String plugin_error_isolate(Object detail) {
+    return 'Lua isolate failed: $detail';
+  }
+
+  @override
+  String get plugin_error_resource_key => 'Resource key must be text';
+
+  @override
+  String plugin_error_resource(Object key) {
+    return 'Unknown resource: $key';
+  }
+
+  @override
+  String get plugin_error_hf_slot => 'slots.read requires an HF card type';
+
+  @override
+  String get plugin_error_connection =>
+      'Connect a Chameleon in normal mode first';
+
+  @override
+  String plugin_error_method(Object method) {
+    return 'Unknown API method: $method';
+  }
+
+  @override
+  String get plugin_error_emulator_type => 'Unsupported emulator card type';
+
+  @override
+  String get plugin_error_no_hf_card => 'No HF card found';
+
+  @override
+  String get plugin_error_card_type => 'Unsupported card type';
+
+  @override
+  String get plugin_error_incompatible_card => 'Incompatible target card';
+
+  @override
+  String get plugin_error_write_method => 'No compatible write method found';
+
+  @override
+  String get plugin_error_no_classic_card => 'No MIFARE Classic card found';
+
+  @override
+  String get plugin_error_input_type => 'Unsupported input type';
+
+  @override
+  String get plugin_error_choices => 'choices must not be empty';
+
+  @override
+  String plugin_error_result(Object type) {
+    return 'Unsupported API result: $type';
+  }
+
+  @override
+  String get plugin_error_key_type => 'keyType must be 0x60 or 0x61';
+
+  @override
+  String get plugin_error_nonce_records =>
+      'Expected a six-byte header followed by nine-byte nonce records';
+
+  @override
+  String plugin_error_hex_field(Object key) {
+    return 'Invalid 64-bit hex field: $key';
+  }
+
+  @override
+  String plugin_error_integer_field(Object key) {
+    return '$key must be an exact nonnegative integer or 64-bit hex string';
+  }
+
+  @override
+  String get plugin_error_export_formats =>
+      'Supported export formats: json, bin';
+
+  @override
+  String get plugin_error_card_tag => 'Unknown card tag';
+
+  @override
+  String get plugin_error_dictionary_keys =>
+      'Dictionary keys must have a uniform length of 4, 6 or 16 bytes; keyLength counts hex characters';
+
+  @override
+  String get plugin_error_import_formats =>
+      'Supported import formats: json, pm3, flipperNfc, flipperRfid, mct';
+
+  @override
+  String get plugin_error_saved_name => 'Name must not be empty';
+
+  @override
+  String get plugin_error_saved_id => 'ID must not be empty';
+
+  @override
+  String get plugin_error_saved_color => 'Color must be #RRGGBB';
+
+  @override
+  String plugin_error_folder(Object id) {
+    return 'Unknown folder: $id';
+  }
+
+  @override
+  String get plugin_error_folder_ids => 'Duplicate folder IDs';
+
+  @override
+  String get plugin_error_folder_cycle =>
+      'Folder hierarchy must not contain cycles';
+
+  @override
+  String plugin_error_parent_folder(Object id) {
+    return 'Unknown parent folder: $id';
+  }
+
+  @override
+  String get plugin_error_bundle_folders =>
+      'Folder bundle contains unrelated folders';
+
+  @override
+  String get plugin_error_bundle_item =>
+      'Item references a folder outside the bundle';
+
+  @override
+  String plugin_error_language(Object language) {
+    return 'Unsupported language: $language';
+  }
+
+  @override
+  String get plugin_error_sidebar => 'Unsupported sidebar mode';
+
+  @override
+  String plugin_error_setting(Object setting) {
+    return 'Unknown GUI setting: $setting';
+  }
+
+  @override
+  String get continue_action => 'Continue';
+
+  @override
+  String get export => 'Export';
+
+  @override
+  String get edit => 'Edit';
+
+  @override
+  String get description => 'Description';
+
+  @override
+  String get color => 'Color';
+
+  @override
+  String get stop => 'Stop';
+
+  @override
+  String get plugin_load_failed =>
+      'Plugins could not be loaded. Changes are disabled to protect saved plugins.';
 }
 
 /// The translations for German, as used in Austria (`de_AT`).
